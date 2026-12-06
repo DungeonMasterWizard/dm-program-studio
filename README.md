@@ -1,6 +1,6 @@
 # DM Program Studio
 
-<img src="branding/dm-program-studio.webp" alt="DM Program Studio logo, a gold d20 framing a dungeon doorway" width="160">
+<img src="branding/dm-program-studio.webp" alt="DM Program Studio logo, a purple and dark blue d20 with a folded map marked with an X" width="160">
 
 Open-source dungeon master customization software for building tabletop campaigns and running them live. DM Program Studio combines a campaign builder, a DM console, and a separate Player Display for a projector or second monitor.
 
