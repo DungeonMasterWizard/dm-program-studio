@@ -721,7 +721,9 @@ render();
 
 if(window.studio){
   const mac=window.studio.platform==="darwin";
-  document.querySelector('[data-action="export"]').textContent=mac?"Export Mac app":"Export Windows app";
+  const platformNames={darwin:"Mac",linux:"Linux",win32:"Windows"};
+  const platform=platformNames[window.studio.platform];
+  document.querySelector('[data-action="export"]').textContent=platform?"Export "+platform+" app":"Export app";
   document.querySelector('[data-action="save"]').title=mac?"Save project (⌘S)":"Save project (Ctrl+S)";
   if(mac){
     const openApp=document.querySelector('[data-action="folder"]');

@@ -1,0 +1,17 @@
+DM Program Studio 2.5.0 for Linux x64
+Made by Eric Landrum
+
+Extract the complete .tar.gz on a glibc-based Linux desktop. Open a
+terminal in the extracted folder and run ./dm-program-studio. Keep the
+resources directory and Electron libraries alongside the executable.
+Run from your desktop account. The distro needs the usual Electron
+desktop libraries, including GTK, NSS and ALSA.
+
+Use Export Linux app to build a standalone campaign for another Linux
+x64 computer. To run it, open its export folder and run ./dm-console.
+Keep that folder writable for live save data. The project JSON remains
+editable in Studio.
+
+Studio uses your normal Linux application profile for its settings.
+See GUIDE_v2.4.0.md for the builder and AUTOMATIC_UPDATES.md for
+connecting to your signed update channel.

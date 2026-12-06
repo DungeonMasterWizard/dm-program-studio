@@ -17,6 +17,8 @@
     "build:win": "node scripts/build-win.mjs",
     "prebuild:mac": "npm run build:runtime",
     "build:mac": "node scripts/build-mac.mjs",
+    "prebuild:linux": "npm run build:runtime",
+    "build:linux": "node scripts/build-linux.mjs",
     "prebuild:template": "npm run build:runtime",
     "build:template": "node scripts/build-template.mjs",
     "presmoke:runtime": "npm run build:runtime",

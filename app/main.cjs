@@ -78,8 +78,8 @@ async function startStudio({templates,license,updates,personal=false}) {
     return result.filePath;
   });
   bind('export',async payload=>{
-    if(!isMac&&(process.platform!=='win32'||process.arch!=='x64'))
-      throw new Error('Open the desktop Studio on macOS or Windows x64 to export an app.');
+    if(!isMac&&(!['win32','linux'].includes(process.platform)||process.arch!=='x64'))
+      throw new Error('Open Studio on macOS, Windows x64 or Linux x64 to export an app.');
     if(exportBusy)throw new Error('A build is already in progress.');
     exportBusy=true;
     let iconFolder;
@@ -93,7 +93,7 @@ async function startStudio({templates,license,updates,personal=false}) {
         const logo=project.tableTheme?.logo?nativeImage.createFromDataURL(project.tableTheme.logo):nativeImage.createFromBuffer(Buffer.from(asset.data,'base64'));
         if(!logo.isEmpty()){
           iconPng=logo.resize({width:256,height:256,quality:'best'}).toPNG();
-          if(!isMac){
+          if(process.platform==='win32'){
             iconFolder=await mkdtemp(join(app.getPath('temp'),'dm-studio-icon-'));
             iconOverride=join(iconFolder,'logo.ico');
             await writeFile(iconOverride,singleIcon(iconPng));

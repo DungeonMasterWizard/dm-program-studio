@@ -12,14 +12,14 @@ Open-source dungeon master customization software for building tabletop campaign
 
 ## Run from source
 
-Install [Node.js 24 LTS](https://nodejs.org/) and run these commands from the repository root on Windows or macOS. macOS builds require Ventura or later.
+Install [Node.js 24 LTS](https://nodejs.org/) and run these commands from the repository root on Windows, macOS, or Linux x64. macOS builds require Ventura or later.
 
 ```sh
 npm ci
 npm start
 ```
 
-Use **Project → New project** to start a campaign. **Export Windows app** or **Export Mac app** builds a standalone DM console for the build’s operating system and processor. The separate **Player Display** opens from the exported console. See the [Studio guide](GUIDE_v2.4.0.md) for a walkthrough.
+Use **Project → New project** to start a campaign. The **Export app** button builds a standalone DM console for the Studio build’s operating system and processor. The separate **Player Display** opens from the exported console. See the [Studio guide](GUIDE_v2.4.0.md) for a walkthrough.
 
 ## Develop and test
 
@@ -45,6 +45,8 @@ The build regenerates `app/templates/universal.asar` from `runtime-template/`. T
 ## Build and publish updates
 
 On Windows x64, run `npm run build:win` to build the Owner Kit. On Mac, run `npm run build:mac -- node_modules/electron/dist/Electron.app dist/mac` for an ad hoc signed personal build. You can also supply an official Electron 45.2.3 runtime for your target architecture. Linux builds of the Mac bundle take the path to `rcodesign` as a third argument.
+
+For the portable Linux x64 build, extract the official Electron 45.2.3 Linux x64 ZIP and run `npm run build:linux -- /path/to/runtime dist/linux`. Keep the output executable, libraries, and resources together. See [Linux startup instructions](START_HERE_Linux.txt).
 
 The Publisher sends one signed application update to enrolled Studio installations on Windows, Apple silicon, and Intel Mac. See [automatic updates](AUTOMATIC_UPDATES.md) for build templates, server setup, and the Publisher workflow.
 

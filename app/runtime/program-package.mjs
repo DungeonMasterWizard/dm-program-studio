@@ -4,6 +4,7 @@ import {basename, dirname, join} from "node:path";
 import {createPackage, extractAll, extractFile} from "@electron/asar";
 import {integrateRuntime} from "./adapter.mjs";
 import {copyMacRuntime,configureMacBundle,signMacBundle} from "./mac-bundle.mjs";
+import {copyLinuxRuntime} from "./linux-package.mjs";
 import {MAPS,MAX_FILE_BYTES,normalizeProject,newProject,windowsName,imageMime,uid} from "../client/project.mjs";
 
 import {copyWindowsRuntime,writeWindowsExe} from "./windows-exe.mjs";
@@ -126,8 +127,15 @@ export async function exportPortable({payload,templates,media,runtime,exe,target
       filename=await writeWindowsExe({source:exe,output:stage,name:project.product,version,icon:iconOverride??join(templates,"universal.ico")});
       opening="Open "+filename+" from this folder. Keep the EXE, resources, and DLLs together.";
       saves="Your live changes save alongside the EXE in "+(project.base==="starwars"?"Star Wars Data.":project.base==="andromeda"?"Campaign Data.":"Game Data.");
+    }else if(platform==="linux"){
+      filename="dm-console";
+      const resources=await copyLinuxRuntime(runtime,exe,stage,filename);
+      if(iconPng)await writeFile(join(appDir,"icon.png"),iconPng);
+      await createPackage(appDir,join(resources,"app.asar"));
+      opening="Run ./dm-console from this folder on a Linux x64 desktop.";
+      saves="Live changes save alongside the executable. Keep the folder writable.";
     }else{
-      throw new Error("App export requires macOS or Windows x64.");
+      throw new Error("App export requires macOS, Windows x64 or Linux x64.");
     }
     await Promise.all([
       atomicJSON(join(stage,PROJECT_NAME),project),
