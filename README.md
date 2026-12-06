@@ -1,5 +1,7 @@
 # DM Program Studio
 
+<img src="branding/dm-program-studio.webp" alt="DM Program Studio logo, a gold d20 framing a dungeon doorway" width="160">
+
 Open-source dungeon master customization software for building tabletop campaigns and running them live. DM Program Studio combines a campaign builder, a DM console, and a separate Player Display for a projector or second monitor.
 
 - Build and edit maps, missions, encounters, and handouts. Generate a starting map and story from a theme and objective.
