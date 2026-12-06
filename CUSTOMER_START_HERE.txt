@@ -1,0 +1,24 @@
+DM PROGRAM STUDIO
+Made by Eric Landrum
+
+1. Extract the entire ZIP to a writable folder, such as Documents.
+2. Open DM Program Studio.exe from the extracted folder.
+3. Copy the installation code and send it to the seller. Paste the key you
+   receive or use Open key file to activate. Activation works offline.
+4. Keep Studio Data beside the EXE. It holds the local activation, updates,
+   and Studio's local libraries. Save individual projects using Save project.
+
+NEW PROJECTS
+Choose your rules profile and setting in New. Add maps, encounters, layers,
+and effects. Export Windows app produces a standalone table tool with
+Player Display. Studio activation covers the editor on this installation.
+The exported table tool can run on a separate table or projector PC.
+
+UPDATES
+Open Updates. Select Install patch file for a .dmspatch from the seller, or
+use Check for updates if you have an HTTPS update listing. Save your project
+and restart Studio once the patch has been verified. The license stays active.
+
+If you move Studio to another PC or reinstall Windows, send the seller the
+new installation code. On the same Windows installation, retain Studio Data
+when moving the portable folder or upgrading to a full ZIP from the same seller.

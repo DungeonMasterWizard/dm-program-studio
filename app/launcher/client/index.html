@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Activate DM Program Studio</title>
+<link rel="stylesheet" href="activation.css">
+<script type="module" src="activation.mjs"></script>
+</head>
+<body>
+<main>
+<header><p class="brand">DM Program Studio</p><h1>Activate Studio</h1></header>
+<p>Send this installation code to the seller. Then paste the activation key you receive or open its key file.</p>
+<div class="request"><label for="request">Installation code</label><output id="request" tabindex="0"></output><button id="copy" type="button">Copy code</button></div>
+<form id="activation">
+<label for="key">Activation key</label>
+<textarea id="key" rows="3" required spellcheck="false" maxlength="2600"></textarea>
+<div class="actions"><button id="choose" type="button">Open key file</button><button id="activate" type="submit">Activate</button></div>
+</form>
+<p role="status" id="notice"></p>
+<footer>Made by Eric Landrum</footer>
+</main>
+</body>
+</html>

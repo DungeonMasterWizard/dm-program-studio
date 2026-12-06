@@ -1,0 +1,31 @@
+DM Program Studio 2.5.0 for macOS
+Personal edition · Made by Eric Landrum
+
+1. Choose the ZIP for your Mac under Apple menu > About This Mac.
+   Apple M-series chip: use Apple Silicon. Intel processor: use Intel.
+   Both builds require macOS 13 Ventura or newer.
+2. Double-click the ZIP in Finder. Drag DM Program Studio.app into Applications,
+   then open it there.
+3. Open an existing .dmstudio.json or DM Studio Project.json from the Project
+   menu. You can use the same files and Mission Packs you saved on Windows.
+4. Click Export Mac app and select a destination. Open the new .app to run
+   your DM console. Choose Player Display to open the second window.
+5. Connect updates under Project > Updates with the channel file from the
+   Studio publisher. See AUTOMATIC_UPDATES.md for setup.
+
+Mac exports run on the same processor family as the Studio build that created
+them. Open the same project in the corresponding Studio build to export for
+the other processor family or for Windows. Keep the export folder's project
+JSON as your editable copy.
+
+Mac live saves are stored by project in Library/Application Support under
+DM Studio Campaigns. Windows live save folders are separate from Studio project
+files and Mission Packs.
+
+This personal build uses an ad hoc signature. macOS may show a first-open
+warning because Apple hasn't notarized it. See Apple's instructions for opening
+an app from a source you trust.
+https://support.apple.com/en-us/102445
+
+GUIDE_v2.4.0.md covers the map builder, characters, and live DM features.
+Follow this file for the Mac-specific launch and export steps.

@@ -1,0 +1,44 @@
+DM PROGRAM STUDIO OWNER KIT 2.0.0
+Made by Eric Landrum
+
+This is the private Windows x64 tool for issuing Studio activations and
+publishing releases. Extract the entire ZIP to a writable folder and open
+DM Program Studio Owner.exe. Distribute the generated customer ZIP.
+
+SET UP AND SELL
+1. Choose Create issuer. Enter a unique passphrase with at least 12 characters.
+   The private Ed25519 signing key is generated and encrypted on this PC.
+2. Export issuer backup and store the .dmissuer file privately. Keep the
+   passphrase separately. The backup and passphrase are needed to restore
+   this issuer on a replacement PC and keep signing for existing buyers.
+3. Open Customer ZIP and click Build customer ZIP. Set the optional HTTPS
+   listing URL if you have a website where you want Studio to check for patches.
+4. After purchase, send the customer ZIP. The customer opens Studio and sends
+   the displayed installation code. In Activation keys, paste their code and
+   enter your passphrase. Send the key text or the .dmslicense file.
+5. The customer pastes the key or opens the file. Activation is offline.
+   It matches the Windows installation and the random ID in Studio Data.
+   Moving to another PC or starting with fresh Studio Data needs a new key.
+   You can issue a replacement manually.
+
+PUBLISH AN UPDATE
+1. Use Choose release template and select the folder supplied with your next
+   version. It contains release.json, studio.asar, and a templates folder.
+   Use a version number higher than the one customers already have.
+2. Choose Update patches and Build signed patch. Send the resulting .dmspatch
+   to customers. They use Updates > Install patch file and restart Studio.
+3. To offer downloads inside Studio, enter the patch's final HTTPS URL when
+   building the patch. Put the .dmspatch at that URL and publish update.json
+   at the listing URL customers use. They can add it under Updates > Update
+   listing address, then click Check for updates.
+4. Keep the same issuer for all releases of this product. Studio verifies the
+   signed manifest and each file before switching versions. Activation and data
+   stay in the existing Studio Data folder.
+
+The Windows EXEs in this kit are unsigned by Authenticode. License and patch
+signatures are separate. If you code-sign the software, sign the final EXE
+after generating the customer package. The customer app uses offline
+activation, so payments, key delivery, and transfers are handled by the seller.
+
+Use the neutral included content for distribution. Check the rights for any
+third-party material you add. See the shipped notices and D&D SRD attribution.

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#11171b">
+  <title>DM Program Studio</title>
+  <link rel="icon" href="/media/studio.svg">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/table/table.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><img src="/media/studio.svg" alt="" width="40" height="40">
+      <div><strong>DM Program Studio</strong></div>
+    </div>
+    <div class="file-actions" aria-label="Project actions">
+      <details class="studio-file-menu"><summary>Project</summary><div>
+        <button data-action="new" title="Start a new project">New project</button>
+        <button data-action="open" title="Open a Studio project">Open project</button>
+        <button data-action="folder" title="Open a supported DM program folder">Open DM folder</button>
+        <button data-action="import-pack">Import mission pack</button>
+        <button data-action="export-pack">Export current mission</button>
+        <button data-action="updates" title="License and software updates">Updates</button>
+      </div></details>
+      <button data-action="save" title="Save project">Save</button>
+    </div>
+    <button data-action="updates" id="update-ready" hidden>Review update</button>
+    <button class="accent export" data-action="export">Export app</button>
+  </header>
+  <div class="editor">
+    <aside class="left-rail" aria-label="Workspace">
+      <div class="workspace-meta" id="workspace-meta"></div>
+      <nav id="views" aria-label="Studio views"></nav>
+      <div class="tree-head"><span class="rail-label">MISSIONS</span><button data-action="add-mission" class="square" title="Add mission" aria-label="Add mission">+</button></div>
+      <div id="tree" class="tree"></div>
+      <div class="rail-footer">
+        <button data-action="characters">Characters</button>
+        <button data-action="asset-folder">Import assets</button>
+        <button data-action="rulebooks">Rulebooks</button>
+      </div>
+    </aside>
+    <main class="stage" id="stage" aria-label="Map preview"></main>
+    <aside id="inspector" class="inspector" aria-label="Properties"></aside>
+  </div>
+  <footer class="status-bar">
+    <span class="status-dot" aria-hidden="true"></span><span id="status" role="status" aria-live="polite">Ready</span>
+    <button id="show-output" data-action="show-output" hidden>Show output folder</button>
+    <span class="version">Made by Eric Landrum <span id="release-version"></span></span>
+  </footer>
+  <input type="file" id="file" hidden>
+  <dialog id="dialog"></dialog>
+  <script type="module" src="/studio.mjs"></script>
+</body>
+</html>

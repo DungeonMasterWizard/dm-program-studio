@@ -1,0 +1,1958 @@
+[
+  {
+    "id": "aboleth",
+    "name": "Aboleth",
+    "family": "aboleth",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-black-dragon",
+    "name": "Adult Black Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-blue-dragon",
+    "name": "Adult Blue Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-brass-dragon",
+    "name": "Adult Brass Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-bronze-dragon",
+    "name": "Adult Bronze Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-copper-dragon",
+    "name": "Adult Copper Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-gold-dragon",
+    "name": "Adult Gold Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-green-dragon",
+    "name": "Adult Green Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-red-dragon",
+    "name": "Adult Red Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-silver-dragon",
+    "name": "Adult Silver Dragon",
+    "family": "silver-dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "adult-white-dragon",
+    "name": "Adult White Dragon",
+    "family": "silver-dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "air-elemental",
+    "name": "Air Elemental",
+    "family": "air-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "allosaurus",
+    "name": "Allosaurus",
+    "family": "tyrannosaurus",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-black-dragon",
+    "name": "Ancient Black Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-blue-dragon",
+    "name": "Ancient Blue Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-brass-dragon",
+    "name": "Ancient Brass Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-bronze-dragon",
+    "name": "Ancient Bronze Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-copper-dragon",
+    "name": "Ancient Copper Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-gold-dragon",
+    "name": "Ancient Gold Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-green-dragon",
+    "name": "Ancient Green Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-red-dragon",
+    "name": "Ancient Red Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-silver-dragon",
+    "name": "Ancient Silver Dragon",
+    "family": "silver-dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "ancient-white-dragon",
+    "name": "Ancient White Dragon",
+    "family": "silver-dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "animated-armor",
+    "name": "Animated Armor",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "animated-flying-sword",
+    "name": "Animated Flying Sword",
+    "family": "sword",
+    "classification": "named variant"
+  },
+  {
+    "id": "animated-rug-of-smothering",
+    "name": "Animated Rug of Smothering",
+    "family": "rug",
+    "classification": "named variant"
+  },
+  {
+    "id": "ankheg",
+    "name": "Ankheg",
+    "family": "ankheg",
+    "classification": "named variant"
+  },
+  {
+    "id": "ankylosaurus",
+    "name": "Ankylosaurus",
+    "family": "ankylosaurus",
+    "classification": "named variant"
+  },
+  {
+    "id": "ape",
+    "name": "Ape",
+    "family": "ape",
+    "classification": "named variant"
+  },
+  {
+    "id": "archelon",
+    "name": "Archelon",
+    "family": "dragon-turtle",
+    "classification": "named variant"
+  },
+  {
+    "id": "archmage",
+    "name": "Archmage",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "assassin",
+    "name": "Assassin",
+    "family": "archer",
+    "classification": "named variant"
+  },
+  {
+    "id": "awakened-shrub",
+    "name": "Awakened Shrub",
+    "family": "treant",
+    "classification": "named variant"
+  },
+  {
+    "id": "awakened-tree",
+    "name": "Awakened Tree",
+    "family": "treant",
+    "classification": "named variant"
+  },
+  {
+    "id": "axe-beak",
+    "name": "Axe Beak",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "azer-sentinel",
+    "name": "Azer Sentinel",
+    "family": "fire-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "baboon",
+    "name": "Baboon",
+    "family": "ape",
+    "classification": "named variant"
+  },
+  {
+    "id": "badger",
+    "name": "Badger",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "balor",
+    "name": "Balor",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "bandit",
+    "name": "Bandit",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "bandit-captain",
+    "name": "Bandit Captain",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "barbed-devil",
+    "name": "Barbed Devil",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "basilisk",
+    "name": "Basilisk",
+    "family": "basilisk",
+    "classification": "named variant"
+  },
+  {
+    "id": "bat",
+    "name": "Bat",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "bearded-devil",
+    "name": "Bearded Devil",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "behir",
+    "name": "Behir",
+    "family": "basilisk",
+    "classification": "named variant"
+  },
+  {
+    "id": "berserker",
+    "name": "Berserker",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "black-bear",
+    "name": "Black Bear",
+    "family": "bear",
+    "classification": "named variant"
+  },
+  {
+    "id": "black-dragon-wyrmling",
+    "name": "Black Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "black-pudding",
+    "name": "Black Pudding",
+    "family": "pudding",
+    "classification": "named variant"
+  },
+  {
+    "id": "blink-dog",
+    "name": "Blink Dog",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "blood-hawk",
+    "name": "Blood Hawk",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "blue-dragon-wyrmling",
+    "name": "Blue Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "boar",
+    "name": "Boar",
+    "family": "boar",
+    "classification": "named variant"
+  },
+  {
+    "id": "bone-devil",
+    "name": "Bone Devil",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "brass-dragon-wyrmling",
+    "name": "Brass Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "bronze-dragon-wyrmling",
+    "name": "Bronze Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "brown-bear",
+    "name": "Brown Bear",
+    "family": "bear",
+    "classification": "named variant"
+  },
+  {
+    "id": "bugbear-stalker",
+    "name": "Bugbear Stalker",
+    "family": "bugbear",
+    "classification": "named variant"
+  },
+  {
+    "id": "bugbear-warrior",
+    "name": "Bugbear Warrior",
+    "family": "bugbear",
+    "classification": "named variant"
+  },
+  {
+    "id": "bulette",
+    "name": "Bulette",
+    "family": "bulette",
+    "classification": "named variant"
+  },
+  {
+    "id": "camel",
+    "name": "Camel",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "cat",
+    "name": "Cat",
+    "family": "tiger",
+    "classification": "named variant"
+  },
+  {
+    "id": "centaur-trooper",
+    "name": "Centaur Trooper",
+    "family": "archer",
+    "classification": "named variant"
+  },
+  {
+    "id": "chain-devil",
+    "name": "Chain Devil",
+    "family": "chain-devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "chimera",
+    "name": "Chimera",
+    "family": "chimera",
+    "classification": "named variant"
+  },
+  {
+    "id": "chuul",
+    "name": "Chuul",
+    "family": "crab",
+    "classification": "named variant"
+  },
+  {
+    "id": "clay-golem",
+    "name": "Clay Golem",
+    "family": "clay-golem",
+    "classification": "named variant"
+  },
+  {
+    "id": "cloaker",
+    "name": "Cloaker",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "cloud-giant",
+    "name": "Cloud Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "cockatrice",
+    "name": "Cockatrice",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "commoner",
+    "name": "Commoner",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "constrictor-snake",
+    "name": "Constrictor Snake",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "copper-dragon-wyrmling",
+    "name": "Copper Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "couatl",
+    "name": "Couatl",
+    "family": "couatl",
+    "classification": "named variant"
+  },
+  {
+    "id": "crab",
+    "name": "Crab",
+    "family": "crab",
+    "classification": "named variant"
+  },
+  {
+    "id": "crocodile",
+    "name": "Crocodile",
+    "family": "crocodile",
+    "classification": "named variant"
+  },
+  {
+    "id": "cultist",
+    "name": "Cultist",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "cultist-fanatic",
+    "name": "Cultist Fanatic",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "darkmantle",
+    "name": "Darkmantle",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "death-dog",
+    "name": "Death Dog",
+    "family": "death-dog",
+    "classification": "named variant"
+  },
+  {
+    "id": "deer",
+    "name": "Deer",
+    "family": "deer",
+    "classification": "named variant"
+  },
+  {
+    "id": "deva",
+    "name": "Deva",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "dire-wolf",
+    "name": "Dire Wolf",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "djinni",
+    "name": "Djinni",
+    "family": "air-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "doppelganger",
+    "name": "Doppelganger",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "draft-horse",
+    "name": "Draft Horse",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "dragon-turtle",
+    "name": "Dragon Turtle",
+    "family": "dragon-turtle",
+    "classification": "named variant"
+  },
+  {
+    "id": "dretch",
+    "name": "Dretch",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "drider",
+    "name": "Drider",
+    "family": "drider",
+    "classification": "named variant"
+  },
+  {
+    "id": "druid",
+    "name": "Druid",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "dryad",
+    "name": "Dryad",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "dust-mephit",
+    "name": "Dust Mephit",
+    "family": "air-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "eagle",
+    "name": "Eagle",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "earth-elemental",
+    "name": "Earth Elemental",
+    "family": "earth-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "efreeti",
+    "name": "Efreeti",
+    "family": "fire-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "elephant",
+    "name": "Elephant",
+    "family": "elephant",
+    "classification": "named variant"
+  },
+  {
+    "id": "elk",
+    "name": "Elk",
+    "family": "deer",
+    "classification": "named variant"
+  },
+  {
+    "id": "erinyes",
+    "name": "Erinyes",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "ettercap",
+    "name": "Ettercap",
+    "family": "drider",
+    "classification": "named variant"
+  },
+  {
+    "id": "ettin",
+    "name": "Ettin",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "fire-elemental",
+    "name": "Fire Elemental",
+    "family": "fire-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "fire-giant",
+    "name": "Fire Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "flesh-golem",
+    "name": "Flesh Golem",
+    "family": "clay-golem",
+    "classification": "named variant"
+  },
+  {
+    "id": "flying-snake",
+    "name": "Flying Snake",
+    "family": "couatl",
+    "classification": "named variant"
+  },
+  {
+    "id": "frog",
+    "name": "Frog",
+    "family": "frog",
+    "classification": "named variant"
+  },
+  {
+    "id": "frost-giant",
+    "name": "Frost Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "gargoyle",
+    "name": "Gargoyle",
+    "family": "gargoyle",
+    "classification": "named variant"
+  },
+  {
+    "id": "gelatinous-cube",
+    "name": "Gelatinous Cube",
+    "family": "cube",
+    "classification": "named variant"
+  },
+  {
+    "id": "ghast",
+    "name": "Ghast",
+    "family": "zombie",
+    "classification": "named variant"
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "ghoul",
+    "name": "Ghoul",
+    "family": "zombie",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-ape",
+    "name": "Giant Ape",
+    "family": "ape",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-badger",
+    "name": "Giant Badger",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-bat",
+    "name": "Giant Bat",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-boar",
+    "name": "Giant Boar",
+    "family": "boar",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-centipede",
+    "name": "Giant Centipede",
+    "family": "centipede",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-constrictor-snake",
+    "name": "Giant Constrictor Snake",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-crab",
+    "name": "Giant Crab",
+    "family": "crab",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-crocodile",
+    "name": "Giant Crocodile",
+    "family": "crocodile",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-eagle",
+    "name": "Giant Eagle",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-elk",
+    "name": "Giant Elk",
+    "family": "deer",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-fire-beetle",
+    "name": "Giant Fire Beetle",
+    "family": "ankheg",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-frog",
+    "name": "Giant Frog",
+    "family": "frog",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-goat",
+    "name": "Giant Goat",
+    "family": "goat",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-hyena",
+    "name": "Giant Hyena",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-lizard",
+    "name": "Giant Lizard",
+    "family": "basilisk",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-octopus",
+    "name": "Giant Octopus",
+    "family": "octopus",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-owl",
+    "name": "Giant Owl",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-rat",
+    "name": "Giant Rat",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-scorpion",
+    "name": "Giant Scorpion",
+    "family": "scorpion",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-seahorse",
+    "name": "Giant Seahorse",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-shark",
+    "name": "Giant Shark",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-spider",
+    "name": "Giant Spider",
+    "family": "spider",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-toad",
+    "name": "Giant Toad",
+    "family": "frog",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-venomous-snake",
+    "name": "Giant Venomous Snake",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-vulture",
+    "name": "Giant Vulture",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-wasp",
+    "name": "Giant Wasp",
+    "family": "ankheg",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-weasel",
+    "name": "Giant Weasel",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "giant-wolf-spider",
+    "name": "Giant Wolf Spider",
+    "family": "spider",
+    "classification": "named variant"
+  },
+  {
+    "id": "gibbering-mouther",
+    "name": "Gibbering Mouther",
+    "family": "mouther",
+    "classification": "named variant"
+  },
+  {
+    "id": "glabrezu",
+    "name": "Glabrezu",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "gladiator",
+    "name": "Gladiator",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "gnoll-warrior",
+    "name": "Gnoll Warrior",
+    "family": "gnoll",
+    "classification": "named variant"
+  },
+  {
+    "id": "goat",
+    "name": "Goat",
+    "family": "goat",
+    "classification": "named variant"
+  },
+  {
+    "id": "goblin-boss",
+    "name": "Goblin Boss",
+    "family": "goblin",
+    "classification": "named variant"
+  },
+  {
+    "id": "goblin-minion",
+    "name": "Goblin Minion",
+    "family": "goblin",
+    "classification": "named variant"
+  },
+  {
+    "id": "goblin-warrior",
+    "name": "Goblin Warrior",
+    "family": "goblin",
+    "classification": "named variant"
+  },
+  {
+    "id": "gorgon",
+    "name": "Gorgon",
+    "family": "gorgon",
+    "classification": "named variant"
+  },
+  {
+    "id": "gray-ooze",
+    "name": "Gray Ooze",
+    "family": "pudding",
+    "classification": "named variant"
+  },
+  {
+    "id": "green-dragon-wyrmling",
+    "name": "Green Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "green-hag",
+    "name": "Green Hag",
+    "family": "hag",
+    "classification": "named variant"
+  },
+  {
+    "id": "grick",
+    "name": "Grick",
+    "family": "octopus",
+    "classification": "named variant"
+  },
+  {
+    "id": "griffon",
+    "name": "Griffon",
+    "family": "griffin",
+    "classification": "named variant"
+  },
+  {
+    "id": "grimlock",
+    "name": "Grimlock",
+    "family": "zombie",
+    "classification": "named variant"
+  },
+  {
+    "id": "guard",
+    "name": "Guard",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "guard-captain",
+    "name": "Guard Captain",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "guardian-naga",
+    "name": "Guardian Naga",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "half-dragon",
+    "name": "Half-Dragon",
+    "family": "kobold",
+    "classification": "named variant"
+  },
+  {
+    "id": "harpy",
+    "name": "Harpy",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "hawk",
+    "name": "Hawk",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "hell-hound",
+    "name": "Hell Hound",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "hezrou",
+    "name": "Hezrou",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "hill-giant",
+    "name": "Hill Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "hippogriff",
+    "name": "Hippogriff",
+    "family": "griffin",
+    "classification": "named variant"
+  },
+  {
+    "id": "hippopotamus",
+    "name": "Hippopotamus",
+    "family": "elephant",
+    "classification": "named variant"
+  },
+  {
+    "id": "hobgoblin-captain",
+    "name": "Hobgoblin Captain",
+    "family": "goblin",
+    "classification": "named variant"
+  },
+  {
+    "id": "hobgoblin-warrior",
+    "name": "Hobgoblin Warrior",
+    "family": "goblin",
+    "classification": "named variant"
+  },
+  {
+    "id": "homunculus",
+    "name": "Homunculus",
+    "family": "manticore",
+    "classification": "named variant"
+  },
+  {
+    "id": "horned-devil",
+    "name": "Horned Devil",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "hunter-shark",
+    "name": "Hunter Shark",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "hydra",
+    "name": "Hydra",
+    "family": "hydra",
+    "classification": "named variant"
+  },
+  {
+    "id": "hyena",
+    "name": "Hyena",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "ice-devil",
+    "name": "Ice Devil",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "ice-mephit",
+    "name": "Ice Mephit",
+    "family": "air-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "imp",
+    "name": "Imp",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "incubus",
+    "name": "Incubus",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "invisible-stalker",
+    "name": "Invisible Stalker",
+    "family": "air-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "iron-golem",
+    "name": "Iron Golem",
+    "family": "iron-golem",
+    "classification": "named variant"
+  },
+  {
+    "id": "jackal",
+    "name": "Jackal",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "killer-whale",
+    "name": "Killer Whale",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "knight",
+    "name": "Knight",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "kobold-warrior",
+    "name": "Kobold Warrior",
+    "family": "kobold",
+    "classification": "named variant"
+  },
+  {
+    "id": "kraken",
+    "name": "Kraken",
+    "family": "kraken",
+    "classification": "named variant"
+  },
+  {
+    "id": "lamia",
+    "name": "Lamia",
+    "family": "lamia",
+    "classification": "named variant"
+  },
+  {
+    "id": "lemure",
+    "name": "Lemure",
+    "family": "jelly",
+    "classification": "named variant"
+  },
+  {
+    "id": "lich",
+    "name": "Lich",
+    "family": "lich",
+    "classification": "named variant"
+  },
+  {
+    "id": "lion",
+    "name": "Lion",
+    "family": "lion",
+    "classification": "named variant"
+  },
+  {
+    "id": "lizard",
+    "name": "Lizard",
+    "family": "crocodile",
+    "classification": "named variant"
+  },
+  {
+    "id": "mage",
+    "name": "Mage",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "magma-mephit",
+    "name": "Magma Mephit",
+    "family": "fire-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "magmin",
+    "name": "Magmin",
+    "family": "fire-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "mammoth",
+    "name": "Mammoth",
+    "family": "elephant",
+    "classification": "named variant"
+  },
+  {
+    "id": "manticore",
+    "name": "Manticore",
+    "family": "manticore",
+    "classification": "named variant"
+  },
+  {
+    "id": "marilith",
+    "name": "Marilith",
+    "family": "salamander",
+    "classification": "named variant"
+  },
+  {
+    "id": "mastiff",
+    "name": "Mastiff",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "medusa",
+    "name": "Medusa",
+    "family": "medusa",
+    "classification": "named variant"
+  },
+  {
+    "id": "merfolk-skirmisher",
+    "name": "Merfolk Skirmisher",
+    "family": "salamander",
+    "classification": "named variant"
+  },
+  {
+    "id": "merrow",
+    "name": "Merrow",
+    "family": "salamander",
+    "classification": "named variant"
+  },
+  {
+    "id": "mimic",
+    "name": "Mimic",
+    "family": "mimic",
+    "classification": "named variant"
+  },
+  {
+    "id": "minotaur-skeleton",
+    "name": "Minotaur Skeleton",
+    "family": "skeleton",
+    "classification": "named variant"
+  },
+  {
+    "id": "minotaur-of-baphomet",
+    "name": "Minotaur of Baphomet",
+    "family": "minotaur",
+    "classification": "named variant"
+  },
+  {
+    "id": "mule",
+    "name": "Mule",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "mummy",
+    "name": "Mummy",
+    "family": "mummy",
+    "classification": "named variant"
+  },
+  {
+    "id": "mummy-lord",
+    "name": "Mummy Lord",
+    "family": "mummy",
+    "classification": "named variant"
+  },
+  {
+    "id": "nalfeshnee",
+    "name": "Nalfeshnee",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "night-hag",
+    "name": "Night Hag",
+    "family": "hag",
+    "classification": "named variant"
+  },
+  {
+    "id": "nightmare",
+    "name": "Nightmare",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "noble",
+    "name": "Noble",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "ochre-jelly",
+    "name": "Ochre Jelly",
+    "family": "jelly",
+    "classification": "named variant"
+  },
+  {
+    "id": "octopus",
+    "name": "Octopus",
+    "family": "octopus",
+    "classification": "named variant"
+  },
+  {
+    "id": "ogre",
+    "name": "Ogre",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "ogre-zombie",
+    "name": "Ogre Zombie",
+    "family": "zombie",
+    "classification": "named variant"
+  },
+  {
+    "id": "oni",
+    "name": "Oni",
+    "family": "troll",
+    "classification": "named variant"
+  },
+  {
+    "id": "otyugh",
+    "name": "Otyugh",
+    "family": "otyugh",
+    "classification": "named variant"
+  },
+  {
+    "id": "owl",
+    "name": "Owl",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "owlbear",
+    "name": "Owlbear",
+    "family": "owlbear",
+    "classification": "named variant"
+  },
+  {
+    "id": "panther",
+    "name": "Panther",
+    "family": "tiger",
+    "classification": "named variant"
+  },
+  {
+    "id": "pegasus",
+    "name": "Pegasus",
+    "family": "pegasus",
+    "classification": "named variant"
+  },
+  {
+    "id": "phase-spider",
+    "name": "Phase Spider",
+    "family": "spider",
+    "classification": "named variant"
+  },
+  {
+    "id": "piranha",
+    "name": "Piranha",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "pirate",
+    "name": "Pirate",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "pirate-captain",
+    "name": "Pirate Captain",
+    "family": "cultist",
+    "classification": "named variant"
+  },
+  {
+    "id": "pit-fiend",
+    "name": "Pit Fiend",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "planetar",
+    "name": "Planetar",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "plesiosaurus",
+    "name": "Plesiosaurus",
+    "family": "crocodile",
+    "classification": "named variant"
+  },
+  {
+    "id": "polar-bear",
+    "name": "Polar Bear",
+    "family": "bear",
+    "classification": "named variant"
+  },
+  {
+    "id": "pony",
+    "name": "Pony",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "priest",
+    "name": "Priest",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "priest-acolyte",
+    "name": "Priest Acolyte",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "pseudodragon",
+    "name": "Pseudodragon",
+    "family": "wyvern",
+    "classification": "named variant"
+  },
+  {
+    "id": "pteranodon",
+    "name": "Pteranodon",
+    "family": "pteranodon",
+    "classification": "named variant"
+  },
+  {
+    "id": "purple-worm",
+    "name": "Purple Worm",
+    "family": "purple-worm",
+    "classification": "named variant"
+  },
+  {
+    "id": "quasit",
+    "name": "Quasit",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "rakshasa",
+    "name": "Rakshasa",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "rat",
+    "name": "Rat",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "raven",
+    "name": "Raven",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "red-dragon-wyrmling",
+    "name": "Red Dragon Wyrmling",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "reef-shark",
+    "name": "Reef Shark",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "remorhaz",
+    "name": "Remorhaz",
+    "family": "remorhaz",
+    "classification": "named variant"
+  },
+  {
+    "id": "rhinoceros",
+    "name": "Rhinoceros",
+    "family": "elephant",
+    "classification": "named variant"
+  },
+  {
+    "id": "riding-horse",
+    "name": "Riding Horse",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "roc",
+    "name": "Roc",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "roper",
+    "name": "Roper",
+    "family": "roper",
+    "classification": "named variant"
+  },
+  {
+    "id": "rust-monster",
+    "name": "Rust Monster",
+    "family": "rust-monster",
+    "classification": "named variant"
+  },
+  {
+    "id": "saber-toothed-tiger",
+    "name": "Saber-Toothed Tiger",
+    "family": "tiger",
+    "classification": "named variant"
+  },
+  {
+    "id": "sahuagin-warrior",
+    "name": "Sahuagin Warrior",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "salamander",
+    "name": "Salamander",
+    "family": "salamander",
+    "classification": "named variant"
+  },
+  {
+    "id": "satyr",
+    "name": "Satyr",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "scorpion",
+    "name": "Scorpion",
+    "family": "scorpion",
+    "classification": "named variant"
+  },
+  {
+    "id": "scout",
+    "name": "Scout",
+    "family": "archer",
+    "classification": "named variant"
+  },
+  {
+    "id": "sea-hag",
+    "name": "Sea Hag",
+    "family": "hag",
+    "classification": "named variant"
+  },
+  {
+    "id": "seahorse",
+    "name": "Seahorse",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "shadow",
+    "name": "Shadow",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "shambling-mound",
+    "name": "Shambling Mound",
+    "family": "mound",
+    "classification": "named variant"
+  },
+  {
+    "id": "shield-guardian",
+    "name": "Shield Guardian",
+    "family": "iron-golem",
+    "classification": "named variant"
+  },
+  {
+    "id": "shrieker-fungus",
+    "name": "Shrieker Fungus",
+    "family": "fungi",
+    "classification": "named variant"
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "family": "skeleton",
+    "classification": "named variant"
+  },
+  {
+    "id": "solar",
+    "name": "Solar",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "specter",
+    "name": "Specter",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "sphinx-of-lore",
+    "name": "Sphinx of Lore",
+    "family": "sphinx",
+    "classification": "named variant"
+  },
+  {
+    "id": "sphinx-of-valor",
+    "name": "Sphinx of Valor",
+    "family": "sphinx",
+    "classification": "named variant"
+  },
+  {
+    "id": "sphinx-of-wonder",
+    "name": "Sphinx of Wonder",
+    "family": "sphinx",
+    "classification": "named variant"
+  },
+  {
+    "id": "spider",
+    "name": "Spider",
+    "family": "spider",
+    "classification": "named variant"
+  },
+  {
+    "id": "spirit-naga",
+    "name": "Spirit Naga",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "sprite",
+    "name": "Sprite",
+    "family": "angel",
+    "classification": "named variant"
+  },
+  {
+    "id": "spy",
+    "name": "Spy",
+    "family": "archer",
+    "classification": "named variant"
+  },
+  {
+    "id": "steam-mephit",
+    "name": "Steam Mephit",
+    "family": "water-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "stirge",
+    "name": "Stirge",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "stone-giant",
+    "name": "Stone Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "stone-golem",
+    "name": "Stone Golem",
+    "family": "clay-golem",
+    "classification": "named variant"
+  },
+  {
+    "id": "storm-giant",
+    "name": "Storm Giant",
+    "family": "ogre",
+    "classification": "named variant"
+  },
+  {
+    "id": "succubus",
+    "name": "Succubus",
+    "family": "mage",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-bats",
+    "name": "Swarm of Bats",
+    "family": "bat",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-crawling-claws",
+    "name": "Swarm of Crawling Claws",
+    "family": "hand",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-insects",
+    "name": "Swarm of Insects",
+    "family": "ankheg",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-piranhas",
+    "name": "Swarm of Piranhas",
+    "family": "shark",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-rats",
+    "name": "Swarm of Rats",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-ravens",
+    "name": "Swarm of Ravens",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "swarm-of-venomous-snakes",
+    "name": "Swarm of Venomous Snakes",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "tarrasque",
+    "name": "Tarrasque",
+    "family": "tarrasque",
+    "classification": "named variant"
+  },
+  {
+    "id": "tiger",
+    "name": "Tiger",
+    "family": "tiger",
+    "classification": "named variant"
+  },
+  {
+    "id": "tough",
+    "name": "Tough",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "tough-boss",
+    "name": "Tough Boss",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "treant",
+    "name": "Treant",
+    "family": "treant",
+    "classification": "named variant"
+  },
+  {
+    "id": "triceratops",
+    "name": "Triceratops",
+    "family": "triceratops",
+    "classification": "named variant"
+  },
+  {
+    "id": "troll",
+    "name": "Troll",
+    "family": "troll",
+    "classification": "named variant"
+  },
+  {
+    "id": "troll-limb",
+    "name": "Troll Limb",
+    "family": "troll",
+    "classification": "named variant"
+  },
+  {
+    "id": "tyrannosaurus-rex",
+    "name": "Tyrannosaurus Rex",
+    "family": "tyrannosaurus",
+    "classification": "named variant"
+  },
+  {
+    "id": "unicorn",
+    "name": "Unicorn",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "vampire",
+    "name": "Vampire",
+    "family": "vampire",
+    "classification": "named variant"
+  },
+  {
+    "id": "vampire-familiar",
+    "name": "Vampire Familiar",
+    "family": "vampire",
+    "classification": "named variant"
+  },
+  {
+    "id": "vampire-spawn",
+    "name": "Vampire Spawn",
+    "family": "vampire",
+    "classification": "named variant"
+  },
+  {
+    "id": "venomous-snake",
+    "name": "Venomous Snake",
+    "family": "snake",
+    "classification": "named variant"
+  },
+  {
+    "id": "violet-fungus",
+    "name": "Violet Fungus",
+    "family": "fungi",
+    "classification": "named variant"
+  },
+  {
+    "id": "vrock",
+    "name": "Vrock",
+    "family": "devil",
+    "classification": "named variant"
+  },
+  {
+    "id": "vulture",
+    "name": "Vulture",
+    "family": "eagle",
+    "classification": "named variant"
+  },
+  {
+    "id": "warhorse",
+    "name": "Warhorse",
+    "family": "horse",
+    "classification": "named variant"
+  },
+  {
+    "id": "warhorse-skeleton",
+    "name": "Warhorse Skeleton",
+    "family": "skeleton",
+    "classification": "named variant"
+  },
+  {
+    "id": "warrior-infantry",
+    "name": "Warrior Infantry",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "warrior-veteran",
+    "name": "Warrior Veteran",
+    "family": "knight",
+    "classification": "named variant"
+  },
+  {
+    "id": "water-elemental",
+    "name": "Water Elemental",
+    "family": "water-elemental",
+    "classification": "named variant"
+  },
+  {
+    "id": "weasel",
+    "name": "Weasel",
+    "family": "rat",
+    "classification": "named variant"
+  },
+  {
+    "id": "werebear",
+    "name": "Werebear",
+    "family": "werewolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "wereboar",
+    "name": "Wereboar",
+    "family": "minotaur",
+    "classification": "named variant"
+  },
+  {
+    "id": "wererat",
+    "name": "Wererat",
+    "family": "werewolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "weretiger",
+    "name": "Weretiger",
+    "family": "werewolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "werewolf",
+    "name": "Werewolf",
+    "family": "werewolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "wight",
+    "name": "Wight",
+    "family": "zombie",
+    "classification": "named variant"
+  },
+  {
+    "id": "will-o-wisp",
+    "name": "Will-o’-Wisp",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "winter-wolf",
+    "name": "Winter Wolf",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "worg",
+    "name": "Worg",
+    "family": "wolf",
+    "classification": "named variant"
+  },
+  {
+    "id": "wraith",
+    "name": "Wraith",
+    "family": "ghost",
+    "classification": "named variant"
+  },
+  {
+    "id": "wyvern",
+    "name": "Wyvern",
+    "family": "wyvern",
+    "classification": "named variant"
+  },
+  {
+    "id": "xorn",
+    "name": "Xorn",
+    "family": "xorn",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-black-dragon",
+    "name": "Young Black Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-blue-dragon",
+    "name": "Young Blue Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-brass-dragon",
+    "name": "Young Brass Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-bronze-dragon",
+    "name": "Young Bronze Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-copper-dragon",
+    "name": "Young Copper Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-gold-dragon",
+    "name": "Young Gold Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-green-dragon",
+    "name": "Young Green Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-red-dragon",
+    "name": "Young Red Dragon",
+    "family": "dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "young-silver-dragon",
+    "name": "Young Silver Dragon",
+    "family": "silver-dragon",
+    "classification": "named variant"
+  },
+  {
+    "id": "zombie",
+    "name": "Zombie",
+    "family": "zombie",
+    "classification": "named variant"
+  }
+]

@@ -1,0 +1,17 @@
+DM Program Studio
+Made by Eric Landrum
+
+This independent tabletop tool can be configured for multiple games.
+Third-party names identify compatible rules references. Their respective
+owners retain their rights. They do not sponsor or endorse this tool.
+Include only material you have permission to distribute in a release.
+
+System Reference Document 5.2.1 by Wizards of the Coast LLC
+https://www.dndbeyond.com/srd
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+See SRD_ATTRIBUTION.txt for the original attribution. This application
+uses the SRD rules and an adapted creature and equipment index.
+The PDF is available under Help > Rulebooks and game references.
+Open Sans is distributed under the license included with its fonts.

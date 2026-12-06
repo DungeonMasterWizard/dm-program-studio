@@ -1,0 +1,16 @@
+.player-desktop .player-head,
+.player-desktop.immersive .player-head .brand,
+.player-window-actions { -webkit-app-region: no-drag; }
+.player-desktop:not(.immersive) .player-head .brand { -webkit-app-region: drag; }
+.player-window-actions { display:flex; align-items:center; gap:6px; }
+.player-windowed { padding-inline:9px; }
+.player-fullscreen-status { max-width:15rem; font-size:12px; }
+.player-surface.immersive .player-stage { height:100dvh; min-height:0; padding:0; overflow:hidden; }
+.player-surface.immersive .player-stage .map-player {
+  max-width:min(100%,calc(100dvh * var(--player-map-ratio,1.6))) !important;
+  max-height:100dvh;
+  border:0;
+  border-radius:0;
+}
+.player-surface.immersive .dms-player-map { --zoom-chrome:0px; }
+.player-surface.immersive .dms-player-viewport { border:0; border-radius:0; }

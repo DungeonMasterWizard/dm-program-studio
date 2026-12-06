@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DM Program Studio Owner</title>
+<link rel="stylesheet" href="owner.css">
+<script type="module" src="owner.mjs"></script>
+</head>
+<body>
+<main>
+<header><h1>DM Program Studio Owner</h1><p id="issuer"></p></header>
+<p class="notice" role="status" id="notice"></p>
+<div id="setup" hidden>
+<section>
+<h2>Set up your signing key</h2>
+<p>Choose a passphrase for the key that issues activations and signs your releases. Keep an encrypted backup.</p>
+<form id="create">
+<label for="new-pass">Issuer passphrase</label><input id="new-pass" type="password" minlength="12" required autocomplete="new-password">
+<label for="confirm-pass">Confirm passphrase</label><input id="confirm-pass" type="password" minlength="12" required autocomplete="new-password">
+<button class="primary" type="submit">Create issuer</button>
+</form>
+</section>
+<section>
+<h2>Restore an issuer</h2>
+<form id="restore">
+<label for="restore-pass">Backup passphrase</label><input id="restore-pass" type="password" required autocomplete="current-password">
+<button type="submit">Open issuer backup</button>
+</form>
+</section>
+</div>
+<div id="tools" hidden>
+<div class="toolbar"><span id="template-version"></span><button id="template" type="button">Choose release template</button><button id="backup" type="button">Export issuer backup</button></div>
+<nav aria-label="Owner tools">
+<button data-tab="issue" aria-pressed="true" type="button">Activation keys</button>
+<button data-tab="build" aria-pressed="false" type="button">Customer ZIP</button>
+<button data-tab="patch" aria-pressed="false" type="button">Update patches</button>
+<button data-tab="publish" aria-pressed="false" type="button">Publish updates</button>
+</nav>
+<section id="tab-issue">
+<h2>Issue an activation</h2>
+<form id="issue">
+<label for="request">Customer installation code</label><input id="request" placeholder="DMS1-…" required maxlength="120" spellcheck="false">
+<label for="label">Customer name or order number (optional)</label><input id="label" maxlength="120">
+<label for="issue-pass">Issuer passphrase</label><input id="issue-pass" type="password" required autocomplete="current-password">
+<button class="primary" type="submit">Create activation key</button>
+</form>
+<div id="key-actions" hidden>
+<label for="license">Activation key</label><textarea id="license" readonly rows="3"></textarea>
+<div class="buttons"><button id="copy-key" type="button">Copy key</button><button id="save-key" type="button">Save key file</button></div>
+</div>
+</section>
+<section id="tab-build" hidden>
+<h2>Build the customer ZIP</h2>
+<p>Send this Windows ZIP to buyers. They’ll send you their installation code after they open Studio.</p>
+<form id="build">
+<label for="feed">Online update listing URL (optional)</label><input id="feed" type="url" placeholder="https://example.com/studio/update.json" maxlength="2000">
+<label for="build-pass">Issuer passphrase</label><input id="build-pass" type="password" required autocomplete="current-password">
+<button class="primary" type="submit">Build customer ZIP</button>
+</form>
+</section>
+<section id="tab-patch" hidden>
+<h2>Build an update patch</h2>
+<p>Choose the release template for your new version first. Send the signed patch file to customers or publish it with its update listing.</p>
+<form id="patch">
+<label for="download">Patch download URL (optional)</label><input id="download" type="url" placeholder="https://example.com/studio/DM_Program_Studio_2.0.1.dmspatch" maxlength="2000">
+<label for="patch-pass">Issuer passphrase</label><input id="patch-pass" type="password" required autocomplete="current-password">
+<button class="primary" type="submit">Build signed patch</button>
+</form>
+</section>
+<section id="tab-publish" hidden>
+<h2>Publish a Studio update</h2>
+<p>One signed batch updates Studio on Windows and both Mac builds.</p>
+<form id="batch">
+<label for="destination">GitHub OWNER/REPOSITORY or public HTTPS folder</label>
+<input id="destination" placeholder="OWNER/REPOSITORY or https://host.example/studio/" maxlength="2000" required>
+<button id="save-channel" type="button">Save channel file for users</button>
+<label for="batch-pass">Issuer passphrase</label><input id="batch-pass" type="password" required autocomplete="current-password">
+<div class="buttons">
+<button type="submit" value="prepare">Prepare upload folder</button>
+<button class="primary" type="submit" value="publish">Publish to GitHub</button>
+</div>
+</form>
+</section>
+<button id="show-output" type="button" hidden>Show output folder</button>
+</div>
+<footer>Made by Eric Landrum</footer>
+</main>
+</body>
+</html>

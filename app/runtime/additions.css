@@ -1,0 +1,27 @@
+.dms-player-map{--zoom-chrome:112px;position:relative;width:min(100%,calc((100dvh - var(--zoom-chrome))*var(--view-ratio)));min-width:0}
+.immersive .dms-player-map{--zoom-chrome:10px}
+.dms-player-viewport{position:relative;width:100%;aspect-ratio:var(--view-ratio);overflow:hidden;touch-action:none;outline-offset:-2px;border:1px solid var(--border);background:#03070c;border-radius:4px}
+.dms-player-viewport[data-zoomed=true]{cursor:grab}
+.dms-player-viewport[data-dragging=true]{cursor:grabbing}
+.dms-player-transform{position:absolute;inset:0;transform-origin:center;pointer-events:none}
+.dms-player-viewport .map-player{width:100%;height:100%;max-width:none!important;border:0;border-radius:0}
+.dms-player-zoom-controls{position:absolute;bottom:8px;left:8px;z-index:3;display:flex;align-items:center;gap:5px;border:1px solid var(--border-strong);padding:4px;background:var(--panel);border-radius:5px;box-shadow:0 2px 10px #0008}
+.dms-player-zoom-controls output{min-width:3em;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.dms-token-layer{position:absolute;inset:0;pointer-events:none}
+.dms-token-layer img{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 3px #000c)}
+.dms-creature-tools label{display:inline-flex;align-items:center;gap:6px}
+.dms-creature-tools img{width:48px;height:48px;object-fit:contain}
+
+/* Session navigation stays in the header. Map actions follow each scene header. */
+.and-command .desktop-switcher{box-shadow:none;min-height:48px;gap:7px;padding-block:7px}
+.and-command .desktop-brand{font-size:1rem;font-weight:650}
+.and-command .dm-menu-bar{padding-block:3px}
+.and-command .desktop-switcher button{white-space:nowrap}
+.and-command .desktop-switcher button[aria-pressed=true]{box-shadow:none}
+.and-command .and-display-strip{padding-block:5px}
+.and-run-shell .and-run-heading{align-items:center}
+.and-run-shell .map-panel .dm-live-cues,.workspace-grid .map-panel .dm-live-cues{padding:6px 10px;border-bottom:1px solid var(--border)}
+.dm-live-cues .dm-controls{gap:5px}
+.dm-live-cues .dm-controls button{border-color:transparent;box-shadow:none}
+.dm-live-cues .dm-controls button:hover{border-color:var(--border-strong)}
+.dm-live-cues:empty{display:none}

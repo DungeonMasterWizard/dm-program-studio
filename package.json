@@ -1,0 +1,38 @@
+{
+  "name": "dm-program-studio",
+  "version": "2.5.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Universal tabletop authoring and desktop exports for Windows and macOS",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prestart": "npm run build:runtime",
+    "start": "electron app/personal-launch.cjs",
+    "start:owner": "electron scripts/dev-owner.cjs",
+    "check": "node scripts/check.mjs",
+    "build:runtime": "node scripts/build-runtime-template.mjs",
+    "prebuild:win": "npm run build:runtime",
+    "build:win": "node scripts/build-win.mjs",
+    "prebuild:mac": "npm run build:runtime",
+    "build:mac": "node scripts/build-mac.mjs",
+    "prebuild:template": "npm run build:runtime",
+    "build:template": "node scripts/build-template.mjs",
+    "presmoke:runtime": "npm run build:runtime",
+    "smoke:runtime": "node scripts/smoke-adapter.mjs",
+    "pretest": "npm run build:runtime",
+    "test": "node --test scripts/*.test.*"
+  },
+  "dependencies": {
+    "@electron/asar": "4.3.1",
+    "@electron/fuses": "1.8.0",
+    "plist": "5.1.2",
+    "resedit": "3.1.0",
+    "three": "0.180.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "electron": "45.2.3"
+  }
+}

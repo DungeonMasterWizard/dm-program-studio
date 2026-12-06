@@ -1,2 +1,57 @@
-# dm-program-studio
-Open-source dungeon master customization software
+# DM Program Studio
+
+Open-source dungeon master customization software for building tabletop campaigns and running them live. DM Program Studio combines a campaign builder, a DM console, and a separate Player Display for a projector or second monitor.
+
+- Build and edit maps, missions, encounters, and handouts. Generate a starting map and story from a theme and objective.
+- Run combat with initiative, linked character and creature tokens, condition rings, and attack animations.
+- Control fog of war, grids, animated weather and lights, hazards, and sound cues from the DM console.
+- Create characters, import models and portraits, and customize the rules profile, colors, and branding.
+- Export playable desktop apps and share editable projects or Mission Packs.
+
+## Run from source
+
+Install [Node.js 24 LTS](https://nodejs.org/) and run these commands from the repository root on Windows or macOS. macOS builds require Ventura or later.
+
+```sh
+npm ci
+npm start
+```
+
+Use **Project → New project** to start a campaign. **Export Windows app** or **Export Mac app** builds a standalone DM console for the build’s operating system and processor. The separate **Player Display** opens from the exported console. See the [Studio guide](GUIDE_v2.4.0.md) for a walkthrough.
+
+## Develop and test
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm test
+npm run smoke:runtime
+```
+
+Use `npm ci` with install scripts enabled to download the Electron runtime for desktop development. The tests can run without launching Electron.
+
+| Location | What to edit |
+| --- | --- |
+| `app/client/` | Campaign builder, map editor, characters, and shared tabletop modules |
+| `app/runtime/` | Export pipeline, Player Display, and live console integration |
+| `runtime-template/` | Editable JavaScript, styles, and assets for the legacy DM console |
+| `app/desktop/` and `app/owner/` | Signed updates, publisher, and customer activation |
+| `scripts/` | Desktop packaging and automated tests |
+
+The build regenerates `app/templates/universal.asar` from `runtime-template/`. The legacy console is maintained here as its bundled JavaScript plus separately editable modules. Original React component files for that earlier bundle were unavailable in the supplied source.
+
+## Build and publish updates
+
+On Windows x64, run `npm run build:win` to build the Owner Kit. On Mac, run `npm run build:mac -- node_modules/electron/dist/Electron.app dist/mac` for an ad hoc signed personal build. You can also supply an official Electron 45.2.3 runtime for your target architecture. Linux builds of the Mac bundle take the path to `rcodesign` as a third argument.
+
+The Publisher sends one signed application update to enrolled Studio installations on Windows, Apple silicon, and Intel Mac. See [automatic updates](AUTOMATIC_UPDATES.md) for build templates, server setup, and the Publisher workflow.
+
+## Contribute
+
+Open an issue to report a bug or discuss a feature. Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, testing, and content attribution.
+
+## License
+
+Original Studio code and documentation are available under the [MIT License](LICENSE). Fonts, models, textures, rules, and bundled libraries retain their respective licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Made by Eric Landrum.

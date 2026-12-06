@@ -1,0 +1,36 @@
+The character GLBs use MakeHuman CC0 base and system artwork, including meshes,
+morph targets, fitted outfits, hair, eyes, eyebrows, shoes and diffuse skin maps.
+https://github.com/makehumancommunity/makehuman
+https://static.makehumancommunity.org/makehuman/assetpacks.html
+https://creativecommons.org/publicdomain/zero/1.0/
+Studio clothing, gear and character customization are assembled with Blender.
+
+Visual design references for Studio 2.2
+Halo Waypoint — Halo Infinite armor customization and Rakshasa. Segmented
+composite shells, chest vents, layered shoulder caps, and utility harnesses.
+https://www.halowaypoint.com/news/showcase-sensitive
+https://support.halowaypoint.com/hc/en-us/articles/5890104346644-Halo-Infinite-Season-2-Lone-Wolves-Patch-Notes
+https://wiki.halo.fr/index.php?title=Fichier:HINF-S2_Rakshasa_Armor_Core_concept_(Molly_McLaughlin).jpg
+
+Skyrim — cloth layers, leather fastenings, hide collars, and fantasy plate.
+https://en.uesp.net/wiki/Skyrim:Armor
+https://en.uesp.net/wiki/Skyrim:Clothing
+https://www.nexusmods.com/skyrimspecialedition/images/173504
+https://www.nexusmods.com/skyrimspecialedition/mods/19002
+
+The Metropolitan Museum of Art — mail, brigandine, articulated armor.
+https://www.metmuseum.org/art/collection/search/23205
+https://www.metmuseum.org/art/collection/search/32862
+https://www.metmuseum.org/art/collection/search/22989
+
+Clothing and real-world vest reference photographs — separate closures,
+flap pockets, reinforcement and harness placement.
+https://www.wired.com/photos/5e5723bc79c7100008eb6aae
+https://jinwudun.com/products/nij-iv-fully-protective-body-armor-tactical-vest-modular-and-detachable-equipped-with-quick-release-system
+
+The 2.2 equipment, armor, clothing overlays, base geometry, and mail texture
+were authored for Studio. These visual references are not shipped as textures
+or game models.
+
+Studio 2.3: smooth subdivided body/outfit surfaces and original procedural
+armor detailing. No proprietary Halo meshes, textures or animations are included.

@@ -1,0 +1,28 @@
+node_modules/
+dist/
+output/
+app/templates/*.asar
+*.asar.unpacked/
+*.zip
+*.dmspatch
+*.dmissuer
+*.dmslicense
+*.dmstudio.json
+*.dmstudio-mission.json
+DM Studio Project.json
+DM Studio Update Channel.json
+Studio Data/
+Studio Releases/
+Automatic Updates/
+Campaign Data/
+Game Data/
+Star Wars Data/
+studio-release.json
+studio-update-listing.json
+.env*
+.DS_Store
+*.pem
+*.key
+*.p12
+*.pfx
+npm-debug.log*

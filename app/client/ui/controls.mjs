@@ -1,0 +1,12 @@
+export const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+export const opt=(value,label,selected)=>`<option value="${esc(value)}"${String(value)===String(selected)?" selected":""}>${esc(label)}</option>`;
+export const options=(items,value)=>items.map(([id,label])=>opt(id,label,value)).join("");
+export const rangeOptions=(end,start=0)=>Array.from({length:end-start+1},(_,i)=>[start+i,start+i]);
+export const action=(id,label,props="")=>`<button type="button" data-action="${id}" ${props}>${label}</button>`;
+export const check=(label,path,on)=>`<label class="check"><input type="checkbox" data-field="${path}" ${on?"checked":""}>${esc(label)}</label>`;
+export const field=(label,path,value,kind="text",attrs="")=>`<label class="field"><span>${esc(label)}</span><input type="${kind}" data-field="${path}" value="${esc(value)}" ${attrs}></label>`;
+export const text=(label,path,value,rows=2,max=16000)=>`<label class="field"><span>${esc(label)}</span><textarea rows="${rows}" maxlength="${max}" data-field="${path}">${esc(value)}</textarea></label>`;
+export const select=(label,path,items,value)=>`<label class="field"><span>${esc(label)}</span><select data-field="${path}">${options(items,value)}</select></label>`;
+export const heading=(group,title)=>`<div class="panel-heading"><div><p class="kicker">${group}</p><h2>${title}</h2></div></div>`;
+export const section=(title,inner)=>`<section class="section"><h3>${title}</h3>${inner}</section>`;
+export const pair=(...children)=>`<div class="pair">${children.join("")}</div>`;

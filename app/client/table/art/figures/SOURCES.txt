@@ -1,0 +1,15 @@
+The Gothic Knight and Man-at-Arms humanoid assets are CC0 from Vibe Assets. Original GLB files.
+https://vibeassets.io/a/lvj49vzlzd
+https://vibeassets.io/a/bgvqztpyki
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Antler Wraith, Bog Monster, Deep Sea Lurker, Winged Gargoyle, Horned Demon, Stone Golem, Treant and Werewolf by vinish.dev.
+Models and embedded animation clips licensed CC BY 4.0.
+https://vinish.dev/free-3d-models/monsters
+https://creativecommons.org/licenses/by/4.0/
+The bundled binaries are unchanged. The program adjusts scale, framing, and animation timing at runtime.
+
+Wolf, Bear, Crab, Fire Dragon, Ice Dragon and Wyvern by vinish.dev, CC BY 4.0.
+https://vinish.dev/free-3d-models/animals
+https://vinish.dev/free-3d-models/sea-life
+https://vinish.dev/free-3d-models/dragons
