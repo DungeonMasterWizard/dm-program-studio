@@ -27,7 +27,7 @@ export function cleanMonster(row) {
   const hp=Math.max(1,Math.min(9999,Number(row.hp)||12));
   return {id:row.id,system:row.system,name:text(row.name,100)||"Custom creature",type:text(row.monsterType??(strikes.length?row.type:""),70)||"Humanoid",cr:text(row.cr,14)||"1",xp:0,hp,ac,
     ...(row.system==="warhammer40k"?{defence:Math.max(1,ac),resilience:4,dicePool:Math.max(1,bonus)}:{}),
-    initiative:"+0",strikes:1,attacks,
+    initiative:"+0",strikes:1,attacks,...(row.notes?{notes:text(row.notes,16000)}:{}),
   };
 }
 export function cleanWeapon(row) {

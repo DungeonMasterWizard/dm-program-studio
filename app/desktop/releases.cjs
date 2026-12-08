@@ -294,4 +294,4 @@ async function openReleases({profile,basePatch,issuer,baseVersion,feedURL,editab
   };
 }
 module.exports={launcherApi,compareVersions,httpsURL,digestFile,makeReleaseTemplate,readReleaseTemplate,writePatch,readHeader,stagePatch,
-  makeFeed,fetchFeed,downloadPatch,openReleases};
+  makeFeed,fetchFeed,downloadPatch,openReleases,releaseFiles,templateFormat,limit};

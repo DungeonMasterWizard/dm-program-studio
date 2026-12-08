@@ -7,7 +7,7 @@ export const MAX_FILE_BYTES = 360 * 1024 * 1024;
 export const MAX_IMAGE_BYTES = 40 * 1024 * 1024;
 export const MAX_ASSET_BYTES = 240 * 1024 * 1024;
 export const TEMPLATES = {
-  universal: {label:"Universal",product:"My Tabletop Game",version:"2.4.0",pack:"dm-studio-mission",suffix:"dmstudio-mission.json",
+  universal: {label:"Universal",product:"My Tabletop Game",version:"2.6.0",pack:"dm-studio-mission",suffix:"dmstudio-mission.json",
     palette:{background:"#11161c",panel:"#202731",text:"#f3eee5",accent:"#e7b87c",line:"#55606a"},logo:"/media/studio.svg"},
   andromeda: {label:"Stargate Andromeda", product:"Stargate Andromeda DM", version:"1.3.3", pack:"stargate-andromeda-mission", suffix:"andromeda-mission.json",
     palette:{background:"#070f1c",panel:"#101e30",text:"#e7eff8",accent:"#65d7ed",line:"#2b5269"}, logo:"/media/andromeda.jpg"},

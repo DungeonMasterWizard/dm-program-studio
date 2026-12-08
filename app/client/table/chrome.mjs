@@ -12,6 +12,7 @@ const fileItems=[
   ["newGame","New game"],["editGame","Game setup"],["openGame","Open game data"],["exportGame","Export game data"],
   ["importCharacter","Import player / NPC data"],["exportCharacter","Export player / NPC data"],
   ["importElement","Import game element"],["exportElement","Export game element"],["referenceFolder","Import asset folder"],
+  ["importObsidian","Import from Obsidian"],
 ];
 const helpItems=[["rules","Rulebooks and game references"],["shortcuts","Keyboard shortcuts"],["suggest","Suggest a feature"],["legal","Legal and credits"]];
 

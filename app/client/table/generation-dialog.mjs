@@ -1,7 +1,7 @@
 import {places,objectives,storyTypes,generateAdventure,generateStory,newAdventureSeed} from "../adventure.mjs";
 import {compileMission} from "../mission-packs.mjs";
 import {assetFilename} from "../map-art.mjs";
-import {rainPresets} from "./weather.mjs";
+import {weatherPresets} from "./weather.mjs";
 import {element,field,input,number,options,row,showDialog} from "./dom.mjs";
 import {iconButton} from "./icons.mjs";
 
@@ -22,7 +22,7 @@ export function openGenerationDialog({system,setting,party,creatures,onGenerate}
   }
   const host=element("div",{className:"dm-form"},
     row(fieldSelect("Environment","style",labels(places)),fieldSelect("Mission type","objective",labels(objectives))),
-    row(fieldSelect("Story type","storyType",labels(storyTypes)),fieldSelect("Weather","weather",[["off","Off"],...labels(rainPresets)])),
+    row(fieldSelect("Story type","storyType",labels(storyTypes)),fieldSelect("Weather","weather",[["off","Off"],...labels(weatherPresets)])),
     row(fieldSelect("Scenes","scenes",[1,2,3,4].map(n=>[String(n),String(n)])),
       field("Players",number(draft.size,value=>{draft.size=value;report.hidden=true;},1,8)),
       field("Level",number(draft.level,value=>{draft.level=value;report.hidden=true;},1,20))),

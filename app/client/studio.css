@@ -45,3 +45,20 @@ dialog{border:1px solid #526f78;border-radius:10px;color:var(--ink);background:v
 .tree button.scene .dm-icon{width:14px;height:14px}
 @media(max-width:970px){.editor{grid-template-columns:144px minmax(250px,1fr) minmax(240px,280px)}.stage{padding:12px}.app-header{gap:9px}}
 @media(max-width:690px){.app-header{height:auto;padding:8px 12px}.file-actions{order:0;width:auto;margin-left:auto}.editor{height:auto}.rail-footer{display:flex;flex-wrap:wrap;margin-top:5px}.stage{min-height:unset}.inspector{padding:12px}}
+
+/* The map stays central, with a compact project rail and a single inspector. */
+:root{--bg:#10101a;--rail:#141521;--panel:#1c2034;--line:#343953;--ink:#f2f0fc;--muted:#bec0d2;--mint:#bc9bff;--dim:#999db9}
+.app-header{background:#11111c;border-color:#303550}
+.stage{background:#0c1020;background-image:radial-gradient(#49527550 1px,transparent 1px);background-size:22px 22px}
+.stage-head .kicker{color:#aaaed1}
+.app-header button.accent{background:#b99aff;color:#160c2e;border-color:#b99aff}
+.left-rail,.inspector{background:var(--rail)}
+.left-rail button:is(:hover,[aria-pressed=true]){background:#242440;color:#efe8ff;border-color:#555481}
+.stage .map-tools{background:#171b30;border-color:#343953}
+.stage .map-tools button:is(:hover,[aria-pressed=true]){background:#28294c;border-color:#58538b}
+.stage .segment{background:#171b30;border-color:#343953}
+.stage .segment button[aria-pressed=true]{background:#30305c;border-color:#656197}
+.file-actions .studio-file-menu>div{background:#1b2038;border-color:#424868}
+.inspector :is(input,textarea,select):not([type=range]){background:#14182a;border-color:#414866}
+.status-bar{background:#121421}
+.status-dot{background:#b99aff}

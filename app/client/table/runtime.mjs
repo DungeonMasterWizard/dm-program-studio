@@ -21,6 +21,7 @@ import {showAttackEffects} from "./attack-effects.mjs";
 import {iconMarkup} from "./icons.mjs";
 import {chooseWeather} from "./map-tools.mjs";
 import {figureThumbnail} from "./figures.mjs";
+import {aiPreference,openWelcome} from "./welcome.mjs";
 
 export const tableSounds=[
   ["damage-hit","Damage impact"],["death-cue","Death cue"],["blade-contact","Blade contact"],["blaster-impact","Blaster impact"],
@@ -48,7 +49,8 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
     react.useEffect(()=>mountMenus(host.current,()=>latest.current.actions),[]);
     return jsxs("div",{className:"dm-menu-bar","aria-label":"Application menus",children:[
       jsx("nav",{ref:host,"aria-label":"File Edit Help"}),
-      controls(tool("undo","Undo",table.undo,{disabled:!table.canUndo,title:"Undo (Ctrl+Z)"}),tool("redo","Redo",table.redo,{disabled:!table.canRedo,title:"Redo (Ctrl+Y)"})),
+      controls(tool("undo","Undo",table.undo,{disabled:!table.canUndo,title:"Undo (Ctrl+Z)"}),tool("redo","Redo",table.redo,{disabled:!table.canRedo,title:"Redo (Ctrl+Y)"}),
+        tool("book","Quick start",table.openGuide)),
     ]});
   }
 
@@ -147,6 +149,7 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
     const cue=table.scene.cues.at(-1);
     return jsxs("div",{className:"dm-live-cues",children:[
       controls(tool("layers","Layers",()=>table.openBuilder(),{disabled:!table.editorBoard}),
+        table.mode==="edit"?tool("image","Video & images",()=>table.openBuilder("media"),{disabled:!table.editorBoard}):null,
         tool("sun","Light sources",()=>table.openBuilder("lights"),{disabled:!table.editorBoard}),
         tool("rain","Weather",table.openWeather,{disabled:!table.editorBoard}),
         table.mode==="edit"?tool("dice","Generate",table.openGenerator):null,
@@ -174,6 +177,15 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
     const [creatures,setCreatures]=react.useState([]);
     const [move,setMove]=react.useState("");
     const [status,setStatus]=react.useState("");
+    const [ai,setAI]=react.useState(()=>aiPreference()===true);
+    const shownGuide=react.useRef(false);
+    const openGuide=()=>openWelcome(setAI);
+    react.useEffect(()=>{
+      if(ready&&!player&&!shownGuide.current&&aiPreference()===null){
+        shownGuide.current=true;
+        openGuide();
+      }
+    },[ready,player]);
     const selection=react.useRef(null),builder=react.useRef(null),sheet=react.useRef(null),triggerDialog=react.useRef(null);
     const paused=react.useRef("");
     const silent=react.useRef(false);
@@ -337,7 +349,7 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
         }),button('Move whole party',()=>{opened.close();setMove('party');}));
     }
     function builderOptions(layerType) {
-      return {board:editorBoard,background:editorImage,ratio:editorRatio,layerType,characters:data?.characters??[],tracks,system,storeMedia:storeLayerMedia,useReferenceIds:true,
+      return {board:editorBoard,background:editorImage,ratio:editorRatio,layerType,characters:data?.characters??[],tracks,system,storeMedia:storeLayerMedia,useReferenceIds:true,ai,
         onChange(next){updateBoard(editorBoard.id,()=>next);},onSelection:select};
     }
     function openBuilder(layerType) {
@@ -520,6 +532,21 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
         importCatalog:incoming=>tableStore.setData(old=>({...old,...mergeCatalogs(old,incoming)})),
         getCatalog:()=>({monsters:data.monsters,weapons:data.weapons})}),
       shortcuts:shortcutDialog,suggest:suggestDialog,legal:legalDialog,referenceFolder:()=>folderDialog(system),
+      importObsidian:async()=>{
+        const [{openObsidianImport},{newProject},{compileMission}]=await Promise.all([
+          import("../obsidian-dialog.mjs"),import("../project.mjs"),import("../mission-packs.mjs"),
+        ]);
+        openObsidianImport(()=>newProject(base,"Obsidian import",{system,setting:mission?.gameSetting??port.projectSetting}),
+          async ({project})=>{
+            const bundles=[];
+            for(const next of project.missions.slice(1))bundles.push(await compileMission(project,next));
+            const assets=[...new Map(bundles.flatMap(bundle=>bundle.assets).map(asset=>[asset.id,asset])).values()];
+            await writeBlobs(unpackAssets(assets));
+            port.installObsidian(bundles.map(bundle=>bundle.mission),assets.map(({id,name,width,height})=>({id,name,width,height})));
+            tableStore.setData(old=>({...old,...mergeCatalogs(old,project.catalogs),characters:[...old.characters,...project.characters]}));
+            setStatus("Obsidian data imported.");
+          });
+      },
       error:setStatus,
       importCharacter:()=>file("character",async packet=>{await insert("character",packet.value);setStatus("Character imported.");}),
       exportCharacter:()=>choiceDialog("Export player / NPC data","Choose character",data.characters.map(item=>[item.id,item.name]),id=>{
@@ -574,7 +601,7 @@ export function createTableFeatures(react,jsx,jsxs,Button) {
     };
 
     const table={
-      actions,base,system,theme:localTheme,systemName:systems[system].name,scene,data,creatures,tracks,mode,activeBoard:board,editorBoard,
+      actions,base,system,theme:localTheme,systemName:systems[system].name,scene,data,creatures,tracks,mode,activeBoard:board,editorBoard,ai,openGuide,
       activeBoardId:board?.id,missionId:selected,moveMode:move,moveName:actorName(move),actorName,setMove,select,status,clearStatus:()=>setStatus(""),
       undo,redo,canUndo:history.canUndo,canRedo:history.canRedo,
       characters:data?.characters??[],sounds:data?.sounds??{},openCharacters,openBuilder,openTriggers,openWeather,openGenerator,

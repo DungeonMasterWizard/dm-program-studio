@@ -3,7 +3,7 @@ import {esc,action,check,field,text,select,heading,section,pair,rangeOptions} fr
 import {defaultSystem,systemCreatures,systems} from "../table/systems.mjs";
 import {places,objectives,storyTypes} from "../adventure-data.mjs";
 import {iconMarkup} from "../table/icons.mjs";
-import {rainPresets} from "../table/weather.mjs";
+import {weatherPresets} from "../table/weather.mjs";
 import {figureOptions} from "../table/figures.mjs";
 
 const labelChoices=values=>values.map(item=>[item,item[0].toUpperCase()+item.slice(1)]);
@@ -149,7 +149,7 @@ export function generationInspector({state,mission}) {
   const labels=data=>Object.entries(data).map(([key,value])=>[key,value.name??value.label]);
   return heading("","Map & Story")
     +section("Generate an adventure",`<div class="fields">
-      ${select("Mode","gen.mode",[["procedural","Offline generator"],["ollama","Local model · Ollama"]],g.mode)}
+      ${state.ai?select("Mode","gen.mode",[["procedural","Offline generator"],["ollama","Local model · Ollama"]],g.mode):""}
       ${g.mode==="ollama"?`
         ${field("Local port","gen.port",g.port,"number",'min="1024" max="65535"')}
         ${select("Installed model","gen.model",g.models.length?g.models.map(item=>[item,item]):[["","No models loaded"]],g.model)}
@@ -157,7 +157,7 @@ export function generationInspector({state,mission}) {
         <p class="hint">Start Ollama and install a model first. The studio sends your brief only to 127.0.0.1.</p>`:
         `${select("Mission type","gen.objective",labels(objectives),g.objective)}
         ${select("Story type","gen.storyType",labels(storyTypes),g.storyType)}
-        ${select("Weather","gen.weather",[["off","Off"],...labels(rainPresets)],g.weather)}`}
+        ${select("Weather","gen.weather",[["off","Off"],...labels(weatherPresets)],g.weather)}`}
       ${pair(select("Environment","gen.style",g.mode==="ollama"?Object.entries(STYLES).filter(([key])=>["ship","ruins","cavern","forest"].includes(key)):labels(places),g.style),select("Scenes","gen.scenes",rangeOptions(4,1),g.scenes))}
       ${action("generate-mission",iconMarkup("spark")+" Generate mission",'class="accent" '+(state.busy?"disabled":""))}
       ${action("generate-map",iconMarkup("map")+" Replace current map",state.busy?"disabled":"")}

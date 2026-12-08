@@ -22,7 +22,7 @@ try{
   await createPackage(work,join(output,"resources","app.asar"));
   await writeWindowsExe({source:join(previous,"DM Program Studio.exe"),output,name:"DM Program Studio",
     version:metadata.version,icon:join(root,"studio.ico"),harden:true});
-  for(const file of ["GUIDE_v2.4.0.md","AUTOMATIC_UPDATES.md"])await cp(join(root,file),join(output,file));
+  for(const file of ["GUIDE_v2.4.0.md","GUIDE_v2.6.0.md","AUTOMATIC_UPDATES.md"])await cp(join(root,file),join(output,file));
   await writeFile(join(output,"START_HERE.txt"),`DM Program Studio ${metadata.version} · Personal edition
 Made by Eric Landrum
 
@@ -36,8 +36,8 @@ a panel beside your map. Apply or roll an attack to play the matching effects
 for tokens on your map and the Player Display.
 
 Open GUIDE_v2.4.0.md for generation, model and client export instructions.
-To connect updates, open Project > Updates and choose the channel file
-from the Studio publisher. See AUTOMATIC_UPDATES.md.
+Studio checks GitHub for updates by default. See GUIDE_v2.6.0.md for
+Obsidian, layers, and the startup tour.
 Use Project to open an existing Studio project, then export a new client
 into a new folder to bring the features to your table.
 `);

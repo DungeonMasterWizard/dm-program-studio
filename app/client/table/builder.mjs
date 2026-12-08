@@ -5,7 +5,7 @@ import {createLayerRenderer} from "./map-renderer.mjs";
 import {addReferences,onReferences,readDataURL,referenceBlob,referenceList} from "./references.mjs";
 import {button,check,element,field,input,number,options,row,selectEntries,textarea} from "./dom.mjs";
 import {iconButton,iconNode,layerIcons} from "./icons.mjs";
-import {rainPresets} from "./weather.mjs";
+import {weatherPresets} from "./weather.mjs";
 import {hasFixtureArt} from "./fixture-art.mjs";
 
 const fantasyPresets={terrain:"forest-soil-natural",wall:"wall-0-0",objects:"prop-12-0",lights:"campfire",animation:"flame-3",weather:"rain"};
@@ -16,6 +16,28 @@ const fromMedia=media=>/^(?:data:|dm-media:)video\//.test(media)?"Video":media.s
 const transformable=new Set(["lights","objects","media","animation"]);
 const pointDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const defaultNames={terrain:"Terrain brush",wall:"Wall spline",objects:"Object",lights:"Light",triggers:"Trigger area",media:"Media",animation:"Animation"};
+
+function readVideoMetadata(file){
+  if(file.size>43*1024*1024)throw new Error("Video layers support clips under 43 MB.");
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+  return new Promise((resolve,reject)=>{
+    const finish=error=>{
+      clearTimeout(timer);
+      video.onloadedmetadata=video.onerror=null;
+      video.removeAttribute("src");
+      video.load();
+      URL.revokeObjectURL(url);
+      if(error)reject(new Error(error));else resolve();
+    };
+    const unsupported="This clip could not be decoded. Try H.264 MP4 or VP8/VP9 WebM.";
+    const timer=setTimeout(()=>finish(unsupported),10000);
+    video.preload="metadata";
+    video.onloadedmetadata=()=>finish(video.videoWidth>0&&video.videoHeight>0?"":unsupported);
+    video.onerror=()=>finish(unsupported);
+    video.src=url;
+  });
+}
 
 export function referenceImporter(system="",onImported) {
   let category="Objects";
@@ -45,11 +67,11 @@ export function referenceImporter(system="",onImported) {
 }
 
 export function mountBuilder(host,initial) {
-  let {board,background,ratio=1.6,onChange,onSelection=()=>{},onStatus=()=>{},system="",characters=[],tracks=[],storeMedia=readDataURL,useReferenceIds=false}=initial;
-  let selectedId=array(board.layers).find(layer=>layer.type===initial.layerType)?.id??array(board.layers).at(-1)?.id??"",itemId="",tool="place",
+  let {board,background,ratio=1.6,onChange,onSelection=()=>{},onStatus=()=>{},system="",characters=[],tracks=[],storeMedia=readDataURL,useReferenceIds=false,ai=false}=initial;
+  let selectedId=array(board.layers).find(layer=>layer.type===initial.layerType)?.id??(initial.layerType?"":array(board.layers).at(-1)?.id??""),itemId="",tool="place",
     preset=array(board.layers).find(layer=>layer.id===selectedId)?.material||layerDefaults(system)[array(board.layers).find(layer=>layer.id===selectedId)?.type]||"",
     filter="",group="",media="",reference="",library=[],draft=null,spline=[];
-  let drag=null,previewBoard=null,pendingAnimation=null;
+  let drag=null,previewBoard=null,pendingAnimation=null,draggedLayer="",zoom=100;
   const announce=value=>{status.textContent=value;onStatus(value);};
   const pane=element("div",{className:"dm-builder"});
   const layerPanel=element("aside",{className:"dm-layer-panel","aria-label":"Map layers"});
@@ -62,7 +84,19 @@ export function mountBuilder(host,initial) {
   const handles=element("div",{className:"dm-builder-handles"});
   const status=element("p",{className:"dm-muted",role:"status"});
   const tools=element("div",{className:"dm-controls dm-builder-tools","aria-label":"Selected layer tools"});
-  stage.style.backgroundImage="none";stage.append(bg,layersHost,handles);scenePane.append(tools,stage,status);pane.append(layerPanel,scenePane,inspector);host.replaceChildren(pane);
+  const viewport=element("div",{className:"dm-builder-viewport",tabIndex:0,"aria-label":"Map canvas viewport"},stage);
+  const zoomText=element("output",{className:"dm-map-zoom-readout"},"100%");
+  function setZoom(value){
+    zoom=bound(value,75,250);
+    stage.style.width=zoom+"%";
+    zoomText.textContent=zoom+"%";
+  }
+  const camera=row(button("−",()=>setZoom(zoom-25),{"aria-label":"Zoom out"}),zoomText,
+    button("+",()=>setZoom(zoom+25),{"aria-label":"Zoom in"}),button("Fit",()=>{setZoom(100);viewport.scrollTop=viewport.scrollLeft=0;}));
+  camera.classList.add("dm-builder-camera");
+  stage.style.backgroundImage="none";stage.append(bg,layersHost,handles);
+  scenePane.append(element("div",{className:"dm-builder-workbar"},tools,camera),viewport,status);
+  pane.append(layerPanel,scenePane,inspector);host.replaceChildren(pane);
   const renderer=createLayerRenderer(layersHost);
   const layers=()=>array(board.layers);
   const layer=()=>layers().find(item=>item.id===selectedId);
@@ -296,11 +330,30 @@ export function mountBuilder(host,initial) {
     const addType=options(Object.entries(layerTypes),layer()?.type??initial.layerType??"terrain",()=>{},{"aria-label":"New layer type"});
     const list=element("div",{className:"dm-layer-list"});
     for(const layer of [...layers()].reverse()){
-      list.append(element("div",{className:"dm-layer-row"},
+      const line=element("div",{className:"dm-layer-row"+(!layer.visible?" dm-layer-hidden":""),draggable:true,
+        onDragStart:event=>{
+          draggedLayer=layer.id;event.dataTransfer.effectAllowed="move";event.dataTransfer.setData("text/plain",layer.id);
+        },
+        onDragOver:event=>{
+          if(!draggedLayer||draggedLayer===layer.id)return;
+          event.preventDefault();event.dataTransfer.dropEffect="move";line.classList.add("dm-layer-drop");
+        },
+        onDragLeave:()=>line.classList.remove("dm-layer-drop"),
+        onDragEnd:()=>{draggedLayer="";list.querySelectorAll(".dm-layer-drop").forEach(node=>node.classList.remove("dm-layer-drop"));},
+        onDrop:event=>{
+          event.preventDefault();
+          const copy=layers().slice(),from=copy.findIndex(item=>item.id===draggedLayer),to=copy.findIndex(item=>item.id===layer.id);
+          draggedLayer="";
+          if(from<0||to<0||from===to)return;
+          const [moving]=copy.splice(from,1);copy.splice(to,0,moving);
+          setBoard({...board,layers:copy},true,false);
+          selectLayer(moving.id);
+        }},
         iconButton(layerIcons[layer.type],layer.name,()=>selectLayer(layer.id),{"aria-pressed":layer.id===selectedId,className:"dm-layer-name"}),
         iconButton(layer.visible?"eye":"eyeOff",(layer.visible?"Hide ":"Show ")+layer.name,()=>{
           setBoard({...board,layers:layers().map(item=>item.id===layer.id?{...item,visible:!layer.visible}:item)});
-        },{compact:true,className:"dm-icon-button","aria-pressed":layer.visible})));
+        },{compact:true,className:"dm-icon-button","aria-pressed":layer.visible}));
+      list.append(line);
     }
     const index=layers().findIndex(item=>item.id===selectedId);
     layerPanel.replaceChildren(element("h3",{},iconNode("layers","Layers")),
@@ -312,11 +365,15 @@ export function mountBuilder(host,initial) {
 
   function renderInspector() {
     const current=layer();
-    if(!current){inspector.replaceChildren();return;}
+    if(!current){
+      const type=initial.layerType||"terrain";
+      inspector.replaceChildren(element("h3",{},layerTypes[type]),button("Add "+layerTypes[type].toLowerCase()+" layer",()=>addLayer(type),{className:"dm-primary"}));
+      return;
+    }
     const type=current.type,item=chosen();
     if(type==="weather"){
-      inspector.replaceChildren(element("h3",{},iconNode("rain","Weather")),field("Rain intensity",
-        options(Object.entries(rainPresets).map(([key,value])=>[key,value.label]),current.material,value=>patchLayer({material:value}))),
+      inspector.replaceChildren(element("h3",{},iconNode("rain","Weather")),field("Weather effect",
+        options(Object.entries(weatherPresets).map(([key,value])=>[key,value.label]),current.material,value=>patchLayer({material:value}))),
         field("Wind angle",number(current.rotation,value=>patchLayer({rotation:value}),-60,60,1)),
         field("Opacity (%)",number(Math.round(current.opacity*100),value=>patchLayer({opacity:value/100}))),
         check("Show to players",current.playerVisible,value=>patchLayer({playerVisible:value})));return;
@@ -347,10 +404,21 @@ export function mountBuilder(host,initial) {
       const slot=element("div");
       const refresh=()=>{
         const subset=available.filter(item=>(!group||item.group===group)&&item.name.toLowerCase().includes(filter.toLowerCase()));
-        slot.replaceChildren(field("Preset",options(selectEntries(subset),subset.some(item=>item.id===preset)?preset:subset[0]?.id??"",value=>{
-          preset=value;media="";reference="";set("material",value);
-        })));
         if(subset.length&&!subset.some(item=>item.id===preset))preset=subset[0].id;
+        function choosePreset(value){
+          preset=value;media="";reference="";set("material",value);
+        }
+        const palette=element("div",{className:"dm-preset-palette","aria-label":"Preset previews"});
+        for(const item of subset.slice(0,9)){
+          const texture=type==="objects"?"prop-"+item.index:type==="terrain"||type==="wall"?"terrain-"+item.index:"";
+          palette.append(element("button",{type:"button",title:item.name,"aria-label":item.name,"aria-pressed":item.id===preset,
+            onClick:()=>choosePreset(item.id)},
+            texture?element("img",{alt:"",src:"/table/art/"+texture+".webp",loading:"lazy",
+              style:{filter:`hue-rotate(${item.hue??0}deg) brightness(${item.tone??1})`}}):
+              element("span",{className:"dm-preset-symbol",style:{color:item.color}},iconNode("spark")),
+            element("span",{},item.name.split(" · ")[0])));
+        }
+        slot.replaceChildren(field("Preset",options(selectEntries(subset),preset,choosePreset)),palette);
       };
       search.addEventListener("input",()=>{filter=search.value;refresh();});
       refresh();
@@ -363,13 +431,20 @@ export function mountBuilder(host,initial) {
       const picker=element("input",{type:"file",accept:"image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm",
         onChange:async event=>{
           try{
-            const value=cleanMedia(await storeMedia(event.target.files[0]));
+            const file=event.target.files[0];
+            if(!file)return;
+            const format=file.name.toLowerCase().match(/\.(mp4|webm)$/)?.[1];
+            const input=format&&!file.type?new File([file],file.name,{type:"video/"+format}):file;
+            if(input.type.startsWith("video/"))await readVideoMetadata(input);
+            const value=cleanMedia(await storeMedia(input));
             if(!value)throw new Error("Choose PNG, JPEG, WebP, GIF, MP4, or WebM.");
             media=value;
+            tool="place";
+            renderTools();
             announce(fromMedia(value)+" ready. Click the map to place it.");
           }catch(error){announce(error.message);}
         }});
-      controls.push(field("Photo, video, or GIF",picker));
+      controls.push(field("Photo, GIF, MP4, or WebM",picker));
     }
     if(["objects","media"].includes(type)){
       const ref=library.filter(item=>item.kind==="image"&&(!item.system||item.system===system));
@@ -380,7 +455,7 @@ export function mountBuilder(host,initial) {
         catch(error){announce(error.message);}
       })));
     }
-    if(type==="animation"){
+    if(type==="animation"&&ai){
       const prompt=element("textarea",{rows:2,placeholder:"Slow red portal, size 24, 60% opacity","aria-label":"Animation prompt"});
       controls.push(field("Generate animation from a prompt",prompt),button("Apply animation prompt",()=>{
         const animation=animationFromPrompt(prompt.value,item??{preset});
@@ -404,8 +479,8 @@ export function mountBuilder(host,initial) {
           field("Opacity (%)",number(Math.round(item.opacity*100),value=>put("opacity",value/100)))),
         row(field("Color",input(item.color,value=>put("color",value),{type:"color"})),
           field("Rotation",number(item.rotation,value=>put("rotation",value),-360,360))),
-        check("Active",item.enabled,value=>put("enabled",value)),
-        field("Appearance prompt",prompt),button("Apply appearance",()=>patchItem(promptAppearance(prompt.value,item))));
+        check("Active",item.enabled,value=>put("enabled",value)));
+      if(ai)controls.push(field("Appearance prompt",prompt),button("Apply appearance",()=>patchItem(promptAppearance(prompt.value,item))));
       if(type==="lights")controls.push(field("Light motion",options([["steady","Steady"],["pulse","Pulse"],["blink","Blink"],["flicker","Flicker"]],item.style,value=>put("style",value))),
         hasFixtureArt(item.preset)?field("Fixture size (%)",number(item.fixtureSize??5,value=>put("fixtureSize",value),1,25,.5)):null,
         field("Light softness (%)",number(item.softness*100,value=>put("softness",value/100))));
@@ -450,7 +525,7 @@ export function mountBuilder(host,initial) {
   return {
     update(next){
       const previous=board;
-      ({board,background,ratio=1.6,onChange,onSelection=()=>{},onStatus=()=>{},system="",characters=[],tracks=[],storeMedia=readDataURL,useReferenceIds=false}=next);
+      ({board,background,ratio=1.6,onChange,onSelection=()=>{},onStatus=()=>{},system="",characters=[],tracks=[],storeMedia=readDataURL,useReferenceIds=false,ai=false}=next);
       if(bg.getAttribute("src")!==background){
         if(background)bg.src=background;else bg.removeAttribute("src");
         bg.hidden=!background;

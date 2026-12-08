@@ -16,7 +16,7 @@ function showError(error) {
 }
 
 async function launch(profile,templates){
-  const updates=await openPersonalUpdates(profile,require('./package.json').version);
+  const updates=await openPersonalUpdates(profile,require('./package.json').version,{github:app.isPackaged});
   const release=updates.current;
   if(!release?.folder)return require('./main.cjs').startStudio({templates,personal:true,updates});
   const {extractAll}=await import('@electron/asar');

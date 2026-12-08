@@ -16,6 +16,7 @@ import {cleanCatalog,creatureCatalog as rulesCatalog,mergeCatalogs} from "./tabl
 import {defaultSystem,settings,systems} from "./table/systems.mjs";
 import {iconMarkup,iconButton} from "./table/icons.mjs";
 import {chooseWeather} from "./table/map-tools.mjs";
+import {aiPreference,openWelcome} from "./table/welcome.mjs";
 
 const byId=id=>document.getElementById(id);
 const stage=byId("stage"), inspector=byId("inspector"), fileInput=byId("file"), dialog=byId("dialog");
@@ -28,7 +29,7 @@ const views={
 };
 let project=newProject(), missionId=project.missions[0].id, boardId=project.missions[0].boards[0].id;
 const state={view:"mission",preview:"dm",alert:0,water:0,encounter:false,tile:1,effectType:"light",effect:"",token:"",placing:"",
-  query:"",page:0,creature:"",busy:"",mapPick:"current",dirty:false,
+  query:"",page:0,creature:"",busy:"",mapPick:"current",dirty:false,ai:aiPreference()===true,
   gen:{mode:"procedural",port:11434,model:"",models:[],prompt:"",style:"ruins",scenes:4,width:40,height:26,
     objective:"rescue",storyType:"mystery",weather:"off",mapSeed:newAdventureSeed(),storySeed:newAdventureSeed(),message:""}};
 const catalogCache=new Map(),tileUndo=new Map();
@@ -64,7 +65,7 @@ function renderRail() {
   }).join("");
 }
 const chromeIcons={new:"add",open:"folder",folder:"folder",save:"save",updates:"settings",export:"export",characters:"party",
-  "asset-folder":"upload",rulebooks:"book","import-pack":"upload","export-pack":"export","add-mission":"add"};
+  "asset-folder":"upload",rulebooks:"book","import-pack":"upload","import-obsidian":"book",welcome:"settings","export-pack":"export","add-mission":"add"};
 for(const button of document.querySelectorAll(".app-header button,.rail-footer button,.tree-head button")){
   const glyph=iconMarkup(chromeIcons[button.dataset.action]);
   if(glyph)button.innerHTML=glyph+(button.classList.contains("square")?"":esc(button.textContent.trim()));
@@ -210,16 +211,16 @@ async function openUpdates(){
       element("p",{},"DM Program Studio "+data.version+" · Made by Eric Landrum"),
       about.licenseLabel?element("p",{className:"dm-muted"},"Licensed to "+about.licenseLabel):null,
       element("p",{className:"dm-muted"},data.pending?"Version "+data.pending+" is ready. Save your project before restarting.":
-        data.available?"Version "+data.available+" is available.":data.online?"Studio checks for signed updates in the background.":
+        data.available?"Version "+data.available+" is available.":data.source==="github"?"Studio checks GitHub Releases and stages verified updates in the background.":data.online?"Studio checks for signed updates in the background.":
         data.canChooseChannel?"Choose the update channel file from the Studio publisher.":"Set an HTTPS address to check online."),
       data.editableFeed!==false?element("details",{},element("summary",{},"Update listing address"),
         element("label",{className:"dm-field"},element("span",{},"HTTPS address from your seller"),feed),
         button("Save address",()=>void run("updateAddress","Saving update address…","Update address saved.",feed.value),{disabled:busy})):null,
       row(
         data.canChooseChannel?button("Choose update channel",()=>void run("chooseUpdateChannel","Opening update channel…",value=>value.notice??""),{disabled:busy}):null,
-        data.online?button("Check for updates",()=>void run("checkUpdate","Checking for updates…",value=>value.available?"Update found.":"Studio is up to date."),{disabled:busy}):null,
-        data.available&&!data.pending?button("Download update",()=>void run("downloadUpdate","Downloading and verifying the signed update…","Update verified and ready."),{disabled:busy}):null,
-        data.online||!data.canChooseChannel?button("Install patch file",()=>void run("applyPatch","Choose and verify a signed patch…",value=>value.pending?"Update verified and ready.":""),{disabled:busy}):null),
+        data.online?button("Check for updates",()=>void run("checkUpdate","Checking for updates…",value=>value.pending?"Update verified. Restart when ready.":value.available?"Update found.":"Studio is up to date."),{disabled:busy}):null,
+        data.source!=="github"&&data.available&&!data.pending?button("Download update",()=>void run("downloadUpdate","Downloading and verifying the signed update…","Update verified and ready."),{disabled:busy}):null,
+        data.source!=="github"&&(data.online||!data.canChooseChannel)?button("Install patch file",()=>void run("applyPatch","Choose and verify a signed patch…",value=>value.pending?"Update verified and ready.":""),{disabled:busy}):null),
       row(data.pending||data.channelChanged?button("Restart Studio",async()=>{
         close();
         if(state.dirty&&!await confirmDialog("Restart Studio?","Your project has unsaved changes.","Restart without saving"))return;
@@ -231,6 +232,24 @@ async function openUpdates(){
   render();
 }
 const commands={
+  welcome(){
+    openWelcome(ai=>{
+      state.ai=ai;
+      if(!ai)state.gen.mode="procedural";
+      renderInspector();
+    },{studio:true});
+  },
+  async "import-obsidian"(){
+    const {openObsidianImport}=await import("./obsidian-dialog.mjs");
+    openObsidianImport(()=>project,(result,original)=>{
+      if(project!==original)throw new Error("The project changed. Select the files again.");
+      const added=result.project.missions[original.missions.length];
+      project=result.project;
+      if(added)selectScene(added,added.boards[0]);
+      state.view="mission";
+      catalogCache.clear();modified();render();message("Obsidian import added to the project");
+    });
+  },
   async characters(){
     await installWeapons(project.catalogs?.weapons);
     const panel=element("div");
@@ -273,7 +292,7 @@ const commands={
     openTableDialog("Map layers",host,{wide:true,onClose:()=>editor?.dispose()});
     const history=[],future=[];
     let current=active.board;
-    const config=()=>({board:current,background:dataURL(art),ratio:art.width/art.height,system:active.mission.gameSystem??project.gameSystem??defaultSystem(project.base),layerType:source?.dataset.id,
+    const config=()=>({board:current,background:dataURL(art),ratio:art.width/art.height,system:active.mission.gameSystem??project.gameSystem??defaultSystem(project.base),layerType:source?.dataset.id,ai:state.ai,
       onChange:next=>{history.push(current);future.length=0;commit(next);}});
     function commit(next){
       current=next;
@@ -466,7 +485,7 @@ async function generate(purpose) {
   const {mission,board}=view();
   if(purpose==="mission"&&project.missions.length>=12)throw new Error("This project already has 12 missions.");
   if(purpose==="map"&&!await confirmDialog("Replace "+board.title+"’s map?","The scene keeps its story and existing placements. The generator adds furnishings, lights, and encounter tokens.","Generate replacement"))return;
-  const request={...state.gen,system:mission.gameSystem??project.gameSystem,setting:mission.gameSetting??project.gameSetting,
+  const request={...state.gen,mode:state.ai?state.gen.mode:"procedural",system:mission.gameSystem??project.gameSystem,setting:mission.gameSetting??project.gameSetting,
     style:state.gen.style||settings[project.gameSetting].style,purpose,level:mission.party.level,size:mission.party.size};
   await work("generate",request.mode==="ollama"?"Generating with a local model…":"Building a connected map…",async()=>{
     state.gen.message="";
@@ -718,6 +737,7 @@ document.addEventListener("keydown",event=>{
 });
 
 render();
+if(aiPreference()===null)commands.welcome();
 
 if(window.studio){
   const mac=window.studio.platform==="darwin";

@@ -1,6 +1,6 @@
 import {check, element, field, number, options, row, showDialog} from "./dom.mjs";
 import {newLayer} from "./model.mjs";
-import {rainPresets} from "./weather.mjs";
+import {weatherPresets} from "./weather.mjs";
 import {iconButton} from "./icons.mjs";
 
 export function chooseWeather(board, commit) {
@@ -12,7 +12,7 @@ export function chooseWeather(board, commit) {
       field("Opacity (%)",number(opacity,value=>{opacity=value;},0,100))),
     check("Show to players",playerVisible,value=>{playerVisible=value;}));
   const host=element("div",{className:"dm-form"},
-    field("Rain intensity",options([["off","Off"],...Object.entries(rainPresets).map(([key,value])=>[key,value.label])],mode,value=>{
+    field("Weather effect",options([["off","Off"],...Object.entries(weatherPresets).map(([key,value])=>[key,value.label])],mode,value=>{
       mode=value;detail.hidden=value==="off";
     })),detail);
   const dialog=showDialog("Map weather",host);

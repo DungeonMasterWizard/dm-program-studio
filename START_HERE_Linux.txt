@@ -1,4 +1,4 @@
-DM Program Studio 2.5.0 for Linux x64
+DM Program Studio 2.6.0 for Linux x64
 Made by Eric Landrum
 
 Extract the complete .tar.gz on a glibc-based Linux desktop. Open a
@@ -13,5 +13,5 @@ Keep that folder writable for live save data. The project JSON remains
 editable in Studio.
 
 Studio uses your normal Linux application profile for its settings.
-See GUIDE_v2.4.0.md for the builder and AUTOMATIC_UPDATES.md for
-connecting to your signed update channel.
+See GUIDE_v2.6.0.md for the new tools and AUTOMATIC_UPDATES.md
+for the default GitHub update channel.

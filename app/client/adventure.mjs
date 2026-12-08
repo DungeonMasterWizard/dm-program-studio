@@ -1,7 +1,7 @@
 import {places, objectives, storyTypes} from "./adventure-data.mjs";
 import {blankGrid, newBoard, newMission, str, uid, whole} from "./project.mjs";
 import {makeEnemyToken, newLayer, normalizeLayers, fixtureTypes} from "./table/model.mjs";
-import {rainPresets} from "./table/weather.mjs";
+import {weatherPresets} from "./table/weather.mjs";
 
 export {places, objectives, storyTypes};
 
@@ -32,7 +32,7 @@ export function adventureSettings(value = {}) {
     storyType:pick(storyTypes, value.storyType, "mystery"),
     mapSeed:str(value.mapSeed, 80).trim() || "RIVER-17",
     storySeed:str(value.storySeed, 80).trim() || "COPPER-42",
-    weather:pick(rainPresets, value.weather, "off"),
+    weather:pick(weatherPresets, value.weather, "off"),
     width:whole(value.width, 24, 52, 40), height:whole(value.height, 16, 34, 26),
     scenes:whole(value.scenes, 1, 4, 4), level:whole(value.level, 1, 20, 3),
     size:whole(value.size, 1, 8, 4), grid:value.grid !== false,

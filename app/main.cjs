@@ -123,8 +123,8 @@ async function startStudio({templates,license,updates,personal=false}) {
     bind('updates',()=>updates.state());
     bind('check-update',()=>updates.checkOnline());
     bind('update-address',value=>updates.setFeedURL(typeof value==='string'?value.trim():''));
-    bind('download-update',()=>updates.download());
-    bind('apply-patch',async()=>{
+    if(updates.download)bind('download-update',()=>updates.download());
+    if(updates.install)bind('apply-patch',async()=>{
       const result=await selectFile({title:'Open a signed Studio update',properties:['openFile'],filters:[{name:'Studio update',extensions:['dmspatch']}]});
       return result.canceled?updates.state():updates.install(result.filePaths[0]);
     });

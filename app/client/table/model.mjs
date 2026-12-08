@@ -1,7 +1,7 @@
 import {cleanConditions} from './conditions.mjs';
 import {advancedSoldier,nativeAlly,normalizeCharacter,validId} from "./characters.mjs";
 import {normalizeModel} from "./appearance-data.mjs";
-import {rainPresets} from "./weather.mjs";
+import {weatherPresets} from "./weather.mjs";
 
 export const tableSaveKey="dm-program-studio/table/v1";
 export const array=value=>Array.isArray(value)?value:[];
@@ -87,7 +87,7 @@ export function normalizeLayers(value) {
     return {...base,id:id(layer.id)||base.id,name:text(layer.name,100)||base.name,visible:layer.visible!==false,
       playerVisible:layer.type!=="triggers"&&layer.playerVisible!==false,opacity:clamp(layer.opacity,0,1,base.opacity),
       color:hex(layer.color,base.color),size:clamp(layer.size,.2,60,base.size),
-      material:layer.type==="weather"?(Object.hasOwn(rainPresets,layer.material)?layer.material:base.material):id(layer.material),
+      material:layer.type==="weather"?(Object.hasOwn(weatherPresets,layer.material)?layer.material:base.material):id(layer.material),
       rotation:layer.type==="weather"?clamp(layer.rotation,-60,60,base.rotation):clamp(layer.rotation,-360,360,0),
       animate:layer.animate??base.animate,covered:!!layer.covered,
       brushOpacity:clamp(layer.brushOpacity,.05,1,1),brushSoftness:clamp(layer.brushSoftness,0,1,.6),

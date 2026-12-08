@@ -4,11 +4,14 @@
 
 Open-source dungeon master customization software for building tabletop campaigns and running them live. DM Program Studio combines a campaign builder, a DM console, and a separate Player Display for a projector or second monitor.
 
+[Download Studio v2.6.0](https://github.com/DungeonMasterWizard/dm-program-studio/releases/tag/v2.6.0) · [Version 2.6 guide](GUIDE_v2.6.0.md)
+
 - Build and edit maps, missions, encounters, and handouts. Generate a starting map and story from a theme and objective.
 - Run combat with initiative, linked character and creature tokens, condition rings, and attack animations.
 - Control fog of war, grids, animated weather and lights, hazards, and sound cues from the DM console.
 - Create characters, import models and portraits, and customize the rules profile, colors, and branding.
 - Export playable desktop apps and share editable projects or Mission Packs.
+- Import Obsidian campaigns, notes, local maps, player records, and monster statblocks. Arrange map layers and place looping MP4 or WebM clips.
 
 ## Run from source
 
@@ -48,7 +51,7 @@ On Windows x64, run `npm run build:win` to build the Owner Kit. On Mac, run `npm
 
 For the portable Linux x64 build, extract the official Electron 45.2.3 Linux x64 ZIP and run `npm run build:linux -- /path/to/runtime dist/linux`. Keep the output executable, libraries, and resources together. See [Linux startup instructions](START_HERE_Linux.txt).
 
-The Publisher sends one signed application update to enrolled Studio installations on Windows, Apple silicon, and Intel Mac. See [automatic updates](AUTOMATIC_UPDATES.md) for build templates, server setup, and the Publisher workflow.
+Personal Studio builds check this repository's public GitHub Releases by default. The Publisher also supports enrolled private channels. See [automatic updates](AUTOMATIC_UPDATES.md) for both publishing workflows.
 
 ## Contribute
 

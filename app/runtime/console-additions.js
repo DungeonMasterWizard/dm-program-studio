@@ -137,9 +137,10 @@ function StudioCreatureTools({board,tokens,selection,choose,place,draft,update,r
         field("AC override",z.jsx("input",{type:"number",min:0,max:99,value:picked.ac??"",placeholder:String(stats?.ac??""),
           onChange:event=>update(picked.id,{ac:event.target.value===""?null:event.target.valueAsNumber})})),
         field("Assigned weapon",select([["","Catalog attack"],...weaponLibrary().map(item=>[item.id,item.name+" · "+item.dice])],picked.weapon??"",value=>update(picked.id,{weapon:value}))),
-        field("Appearance prompt",z.jsx("input",{placeholder:"Red, size 12, opacity 50%",value:prompt,onChange:event=>setPrompt(event.target.value)})),
-        z.jsx(B,{small:true,onClick:()=>update(picked.id,promptAppearance(prompt,picked)),children:"Apply appearance"}),
+        table?.ai&&field("Appearance prompt",z.jsx("input",{placeholder:"Red, size 12, opacity 50%",value:prompt,onChange:event=>setPrompt(event.target.value)})),
+        table?.ai&&z.jsx(B,{small:true,onClick:()=>update(picked.id,promptAppearance(prompt,picked)),children:"Apply appearance"}),
       ]}),
+      stats?.notes&&z.jsxs("details",{children:[z.jsx("summary",{children:"Creature notes"}),z.jsx("div",{className:"dm-imported-notes",children:stats.notes})]}),
       ...bindings.map(binding=>z.jsxs("div",{className:"dm-binding dm-controls",children:[
         check("Bind trigger",binding.enabled,value=>bindingChange(binding.id,{enabled:value})),
         field("Reveal when",select(Object.entries(triggerTypes),binding.type,value=>bindingChange(binding.id,{type:value,ref:""}))),

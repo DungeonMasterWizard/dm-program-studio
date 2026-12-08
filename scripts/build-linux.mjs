@@ -30,7 +30,7 @@ try{
   const resources=await copyLinuxRuntime(runtime,executable,stage,"dm-program-studio");
   await createPackage(payload,join(resources,"app.asar"));
   await cp(join(release,"templates"),join(resources,"templates"),{recursive:true});
-  for(const file of ["LICENSE","THIRD_PARTY_NOTICES.md","START_HERE_Linux.txt","GUIDE_v2.4.0.md","AUTOMATIC_UPDATES.md"])
+  for(const file of ["LICENSE","THIRD_PARTY_NOTICES.md","START_HERE_Linux.txt","GUIDE_v2.4.0.md","GUIDE_v2.6.0.md","AUTOMATIC_UPDATES.md"])
     await cp(join(root,file),join(stage,file));
   await mkdir(output);
   await rename(stage,output);

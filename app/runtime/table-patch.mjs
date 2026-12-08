@@ -111,6 +111,11 @@ function useMonsterLibrary() {
     projectSystem:studioProject.system,projectSetting:studioProject.setting,projectTheme:studioProject.tableTheme,
     water:run?stock?or(run,stockMap):customWaterLevel(run,board?.id):0,
     updateBoard:(id,apply)=>changeBoard(workshop.setData,selected,id,apply),createGame,patchGame,
+    installObsidian:(missions,assets)=>{
+      if(!missions.length)return;
+      workshop.setData(current=>({...current,assets:[...current.assets,...assets],campaigns:[...current.campaigns,...missions]}));
+      selectMission(missions[0].id);setMode("edit");setResume(false);
+    },
     installGenerated:async (file,purpose)=>{
       const {mission:next,assets}=await readMissionPack(file);
       if(purpose==="map"&&!stock&&mission){

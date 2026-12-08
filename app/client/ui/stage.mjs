@@ -105,6 +105,7 @@ export function stageMarkup(view) {
   <div class="map-tools">
     <div class="cluster" aria-label="Map tools">
       ${action("layer-builder",iconMarkup("layers")+" Layers")}
+      ${action("layer-builder",iconMarkup("image")+" Video & images",'data-id="media"')}
       ${action("layer-builder",iconMarkup("sun")+" Lights",'data-id="lights"')}
       ${action("weather",iconMarkup("rain")+" Weather",'aria-pressed="'+board.layers?.some(layer=>layer.type==="weather"&&layer.visible)+'"')}
     </div>

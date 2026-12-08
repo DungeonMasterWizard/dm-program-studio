@@ -1,5 +1,24 @@
 # DM Program Studio automatic updates
 
+## Public GitHub updates for Studio 2.6 and later
+
+Install the 2.6 portable build once. Studio checks the public DungeonMasterWizard/dm-program-studio release feed at startup and periodically while open. **Project → Updates → Check for updates** triggers that same download and verification immediately.
+
+Studio verifies the release asset's SHA-256 digest from GitHub and every file listed in the package. It stages the new app alongside your profile, then activates it the next time Studio opens. You can keep working while it downloads. **Review update → Restart Studio** lets you apply it when ready. If the app cannot start, Studio can restore the prior release.
+
+To publish the next update, build a Release Template with the next version and put the generated update asset on the GitHub Release with the matching tag. For example, for v2.6.1:
+
+```sh
+npm run build:template -- dist/Release-2.6.1 2.6.1
+node scripts/build-github-update.mjs dist/Release-2.6.1 dist
+```
+
+Attach `DM_Program_Studio_Update_2.6.1.dmsrelease` before publishing the release as latest. Use a new version when changing an update. The platform download archives are for first-time installation or launcher/runtime changes. Exported campaign apps keep their own campaign and save data. Re-export a campaign to deliver a newer client runtime.
+
+## Private signed channels
+
+If Studio already has a custom channel configured, it continues to follow that channel. The steps below apply to private distributions.
+
 ## Set up the Publisher
 
 Open **DM Program Studio Owner.exe** on Windows. Restore your existing encrypted issuer backup with **Open issuer backup**, or create an issuer for a new channel. Save an encrypted backup and keep its passphrase. Future releases use the same issuer.

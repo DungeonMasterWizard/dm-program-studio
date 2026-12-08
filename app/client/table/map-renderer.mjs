@@ -3,7 +3,7 @@ import {lookupPreset} from "./catalog.mjs";
 import {colorFilter,fixtureTypes,mediaRef,pct} from "./model.mjs";
 
 import {referenceBlob} from "./references.mjs";
-import {paintRain} from "./weather.mjs";
+import {paintWeather} from "./weather.mjs";
 import {fixturePulse,hasFixtureArt,paintFixture} from "./fixture-art.mjs";
 
 const TAU=Math.PI*2;
@@ -276,7 +276,7 @@ function mediaNode(container,item,src) {
   if(node&&node.localName!==tag){node.remove();node=null;}
   if(!node){
     node=document.createElement(tag);node.dataset.mediaId=item.id;
-    if(movie){node.muted=true;node.playsInline=true;node.autoplay=true;}
+    if(movie){node.muted=true;node.playsInline=true;node.autoplay=true;node.preload="metadata";}
     else node.alt="";
     container.append(node);
   }
@@ -381,7 +381,11 @@ export function createLayerRenderer(host) {
           ctx.stroke();
         }
         if(layer.type==="terrain")terrainPaint(ctx,layer,w,h);
-        if(layer.type==="weather")paintRain(ctx,layer,w,h,time);
+        if(layer.type==="weather"){
+          if(layer.material==="lightning"&&globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)
+            paintWeather(ctx,{...layer,material:"rain"},w,h,time);
+          else paintWeather(ctx,layer,w,h,time);
+        }
         if(layer.type==="wall")wallsPaint(ctx,layer,w,h);
         if(layer.type==="objects")objectPaint(ctx,layer,w,h,view==="editor"?{...scene,activated:layer.items.map(item=>item.id),disabled:[]}:scene,sourceFor);
         if(layer.type==="fog"){

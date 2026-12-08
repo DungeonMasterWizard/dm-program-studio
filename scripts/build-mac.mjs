@@ -42,7 +42,7 @@ try {
   if(signer)await promisify(execFile)(resolve(signer),["sign",bundle]);
   else await signMacBundle(bundle,{signNested:true});
 
-  for(const file of ["START_HERE_macOS.txt","GUIDE_v2.4.0.md","AUTOMATIC_UPDATES.md"])await cp(join(root,file),join(stage,file));
+  for(const file of ["START_HERE_macOS.txt","GUIDE_v2.4.0.md","GUIDE_v2.6.0.md","AUTOMATIC_UPDATES.md"])await cp(join(root,file),join(stage,file));
   // Reserve a new release directory so a rebuild never replaces an existing app.
   await mkdir(target);
   await rename(stage,target);

@@ -1,4 +1,4 @@
-DM Program Studio 2.5.0 for macOS
+DM Program Studio 2.6.0 for macOS
 Personal edition · Made by Eric Landrum
 
 1. Choose the ZIP for your Mac under Apple menu > About This Mac.
@@ -10,8 +10,8 @@ Personal edition · Made by Eric Landrum
    menu. You can use the same files and Mission Packs you saved on Windows.
 4. Click Export Mac app and select a destination. Open the new .app to run
    your DM console. Choose Player Display to open the second window.
-5. Connect updates under Project > Updates with the channel file from the
-   Studio publisher. See AUTOMATIC_UPDATES.md for setup.
+5. Studio checks GitHub for updates by default. See AUTOMATIC_UPDATES.md
+   for the update process and GUIDE_v2.6.0.md for the new tools.
 
 Mac exports run on the same processor family as the Studio build that created
 them. Open the same project in the corresponding Studio build to export for
