@@ -26,5 +26,5 @@ export function modelImports(person,set,announce){
     ]:null);
   });
   return element('details',{className:'dm-section'},element('summary',{},'Import character, weapon or armor models'),
-    element('p',{className:'dm-muted'},'GLB with embedded PBR textures is recommended. Embedded glTF, OBJ and STL are also supported, up to 24 MB each. Imported rigs can use their animation clips; use fit controls for other models. Models travel with saved characters and exported games.'),contents);
+    element('p',{className:'dm-muted'},'GLB with embedded PBR textures is recommended. Embedded glTF, OBJ and STL are also supported, up to 48 MB each. Imported rigs can use their animation clips; use fit controls for other models. Models travel with saved characters and exported games.'),contents);
 }

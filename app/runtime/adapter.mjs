@@ -8,7 +8,7 @@ import {patchPlayerShell} from "./player-shell-patch.mjs";
 import {IMAGE_EXTENSIONS,MAX_ASSET_BYTES,normalizeProject,safeId,validateAsset} from "../client/project.mjs";
 
 const here=dirname(fileURLToPath(import.meta.url));
-export const runtimeVersion="2.6.0";
+export const runtimeVersion="2.7.0";
 function change(source,old,replacement,label=old) {
   if(typeof old==="string"){
     const at=source.indexOf(old);
@@ -242,7 +242,7 @@ export async function integrateRuntime(appDir,templatesDir,payload) {
   await writeFile(join(target,"studio-project.mjs"),"export default "+JSON.stringify(module)+";\n");
   await cp(join(here,"player-zoom.mjs"),join(target,"studio-player-zoom.mjs"));
   await cp(join(here,"creature-data.mjs"),join(target,"studio-creature-data.mjs"));
-  for(const name of ["player-window.cjs","player-preload.cjs","table-ipc.cjs","table-preload.cjs"])await cp(join(here,name),join(appDir,name));
+  for(const name of ["player-window.cjs","player-preload.cjs","table-ipc.cjs","table-preload.cjs","character-render.cjs","character-cycles.py"])await cp(join(here,name),join(appDir,name));
   for(const name of ["player-window-ui.mjs","player-window.css"])await cp(join(here,name),join(target,name));
   await cp(join(here,"..","client","table"),join(client,"table"),{recursive:true});
   for(const name of ["adventure.mjs","adventure-data.mjs","mission-packs.mjs","map-art.mjs","project.mjs","windows-name.mjs","obsidian.mjs","obsidian-dialog.mjs"])

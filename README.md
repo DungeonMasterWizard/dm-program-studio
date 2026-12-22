@@ -13,6 +13,10 @@ Open-source dungeon master customization software for building tabletop campaign
 - Export playable desktop apps and share editable projects or Mission Packs.
 - Import Obsidian campaigns, notes, local maps, player records, and monster statblocks. Arrange map layers and place looping MP4 or WebM clips.
 
+## Character Studio preview
+
+[Character guide and equipment fit study](CHARACTER_STUDIO.md) · Choose fitted armor and a world, then render a portrait, an editable scene and a posed GLB using a local installation of Blender Cycles.
+
 ## Run from source
 
 Install [Node.js 24 LTS](https://nodejs.org/) and run these commands from the repository root on Windows, macOS, or Linux x64. macOS builds require Ventura or later.

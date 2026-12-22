@@ -37,9 +37,11 @@ const pole={
 };
 
 function ranged(group,id,config,m){
-  const [length,front,style,mass,energy]=config;
+  const [length,nominalFront,style,mass,energy]=config;
   const sidearm=["pistol","revolver","flintlock"].includes(style);
   const shoulder=style==="launcher";
+  const conventional=!sidearm&&!shoulder&&style!=="bullpup";
+  const front=conventional?Math.max(nominalFront,length-.274):nominalFront;
   const left=front-length, h=.057*mass, d=.041*mass, center=.054;
   const shell=energy?m.coating:style==="flintlock"||style==="musket"?m.wood:m.black;
   const light=m.glow[energy];
@@ -121,6 +123,22 @@ function ranged(group,id,config,m){
       for(let i=0;i<10;i++)raised(group,-.095+i*.019,.111,.011,.009,d*.72,m.oxide);
       for(const sign of [-1,1])for(let i=0;i<5;i++)raised(group,front-.091-i*.022,.069,.013,.011,.001,energy?light:m.void,sign*d*.49);
     }
+    if(style==="scifi"||style==="rifle"||style==="carbine"||style==="scope"){
+      for(const sign of [-1,1]){
+        const z=sign*(d*.5+.009);
+        const inset=[[-.132,.041],[-.121,.087],[-.045,.094],[.018,.075],[.005,.03],[-.086,.027]];
+        profile(group,inset,.004,m.oxide,[0,0,z],.0015);
+        raised(group,-.047,.064,.081,.018,.004,m.void,z+sign*.003);
+        raised(group,-.071,.067,.029,.007,.006,m.steel,z+sign*.005);
+        for(const x of [-.116,-.018])cylinder(group,[x,.043,z],[x,.043,z+sign*.005],.004,.004,m.steel,12);
+        for(let i=0;i<6;i++){
+          const x=.06+(front-.25)*i/6;
+          raised(group,x,.068,.012,.028,.004,m.void,z);
+          if(energy)raised(group,x,.067,.006,.019,.003,light,z+sign*.003);
+        }
+        if(energy)raised(group,-.167,.068,.023,.008,.004,light,sign*(d*.47+.006));
+      }
+    }
     if(style==="scope"||id==="m4"||style==="scifi"){
       straight(group,-.09,.069,.146,style==="scope"?.023:.016,m.black);
       straight(group,.061,.076,.146,.014,m.lens);
@@ -135,7 +153,7 @@ function ranged(group,id,config,m){
   if(energy&&style!=="scifi"){
     for(const sign of [-1,1])raised(group,front*.49,.066,.064,.008,.001,light,sign*d*.53);
   }
-  return {hold:sidearm?"sidearm":shoulder?"shoulder":"long",
+  return {stock:conventional?[left-.012,.036,0]:style==="bullpup"?[left,.04,0]:null,hold:sidearm?"sidearm":shoulder?"shoulder":"long",
     grips:[[style==="bullpup"?-.06:-.017,-.018,.005],...(sidearm?[]:[[shoulder?.16:front*.61,.032,.013]])]};
 }
 
@@ -229,6 +247,13 @@ function bow(group,id,m,effect){
     for(let i=0;i<point.count;i++)stretch[i*3]=Math.pow(Math.max(0,1-Math.abs(point.getY(i))/length),.96)*.20;
     geometry.morphTargetsRelative=true;geometry.morphAttributes.position=[new THREE.BufferAttribute(stretch,3)];string.updateMorphTargets();
     group.userData.bowString=string;
+    const arrow=new THREE.Group();
+    arrow.name="Nocked arrow";
+    cylinder(arrow,[-.69,.008,.016],[0,.008,.016],.004,.004,m.wood,12);
+    profile(arrow,[[-.738,.008],[-.683,-.006],[-.687,.008],[-.683,.022]],.004,m.steel,[0,0,.016],.001);
+    for(const sign of [-1,1])profile(arrow,[[-.094,.008],[-.032,.008+sign*.016],[-.014,.008+sign*.016],[-.02,.008]],.002,m.brass,[0,0,.016],.0005);
+    group.add(arrow);
+    group.userData.arrow=arrow;
   }
   if(crossbow){
     pieces.rotation.z=Math.PI/2;pieces.rotation.y=Math.PI/2;pieces.position.set(.20,.03,0);

@@ -1,3 +1,4 @@
+import {worldOptions} from './character-worlds.mjs';
 import {stanceOptions,displayOptions} from './appearance-data.mjs';
 import {humanoidFigures} from "./figures.mjs";
 import {iconButton} from "./icons.mjs";
@@ -166,7 +167,7 @@ export function mountCharacterSheet(host,{getCharacters,save,remove,onSelection=
   const fallback=element("canvas",{className:"dm-character-art",width:420,height:576,"aria-label":"Full-body character illustration"});
   const avatar=element("canvas",{className:"dm-character-art dm-character-orbit","aria-label":"3D character. Drag or use arrow keys to orbit.",tabIndex:0,hidden:true});
   const caption=element("p",{className:"dm-muted dm-character-help",role:"status"},"Loading character…");
-  let viewer=null,disposed=false;
+  let viewer=null,disposed=false,renderButton;
   const reset=iconButton("undo","Reset view",()=>viewer?.reset(),{hidden:true,compact:true});
   const preview=element("div",{className:"dm-character-preview"},fallback,avatar,row(caption,reset));
   function failed(error){
@@ -178,6 +179,7 @@ export function mountCharacterSheet(host,{getCharacters,save,remove,onSelection=
     if(disposed)return;
     viewer=createCharacterViewer(avatar,{onReady(){
       avatar.hidden=false;fallback.hidden=true;reset.hidden=false;
+      if(renderButton)renderButton.disabled=false;
       caption.textContent="Drag to rotate · Arrow keys also work";
     },onError:failed});
     return viewer.set(draft);
@@ -283,12 +285,16 @@ export function mountCharacterSheet(host,{getCharacters,save,remove,onSelection=
       field("Character model",options(humanoidFigures,draft.figure,value=>set({
         figure:value,models:{...draft.models,character:null},
       }),{disabled:!!draft.models?.character,title:draft.models?.character?"Remove the imported character model to use a preset":""})),
+      field("Environment",options(worldOptions,draft.world,value=>setField("world",value))),
       field("Miniature base",options(chooseValues(miniatureBaseOptions),draft.miniatureBase,value=>setField("miniatureBase",value))),
       field("Stance",options(stanceOptions,draft.stance,value=>setField("stance",value))),
       field("Default map display",options(displayOptions,draft.tokenDisplay,value=>setField("tokenDisplay",value))));
     const portraitButton=iconButton("image",draft.portrait?"Edit portrait":"Create portrait",()=>{
-      openPortraitStudio({person:draft,viewer,onSave(image){set({portrait:image});void commit();}});
+      openPortraitStudio({person:draft,viewer,onSave(image,world){set({portrait:image,world});void commit();}});
     },{disabled:!selected,title:!selected?"Save the character first":"Frame or upload a character portrait"});
+    renderButton=button("Render in Blender",()=>{
+      openPortraitStudio({person:draft,viewer,full:true,onSave(image,world){set({portrait:image,world});void commit();}});
+    },{disabled:!viewer||avatar.hidden,hidden:!window.dmTableDesktop?.renderCharacter,title:"Save a posed GLB, Blender scene and PNG"});
     const sheet=formSection("Character sheet",
       field("Character name",input(draft.name,value=>setField("name",value),{maxLength:120})),
         row(field("Player name",input(draft.playerName,value=>setField("playerName",value))),
@@ -332,7 +338,7 @@ export function mountCharacterSheet(host,{getCharacters,save,remove,onSelection=
           section==="appearance"?iconButton("dice","Random character",()=>set(randomCharacter({genre:draft.genre,className:draft.className,role:draft.role,id:draft.id,system}))):null),
         element("figure",{className:"dm-character-figure"},preview,
           element("figcaption",{},draft.name+" · "+draft.species+" · "+draft.className),
-          row(portraitButton,draft.portrait?iconButton("trash","Remove portrait",()=>set({portrait:""}),{compact:true}):null))));
+          row(portraitButton,renderButton,draft.portrait?iconButton("trash","Remove portrait",()=>set({portrait:""}),{compact:true}):null))));
   }
   render();selection();
   return {refresh(){renderList();},getDraft:()=>draft,dispose(){disposed=true;viewer?.dispose();}};

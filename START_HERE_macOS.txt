@@ -1,4 +1,4 @@
-DM Program Studio 2.6.0 for macOS
+DM Program Studio 2.7.0 for macOS
 Personal edition · Made by Eric Landrum
 
 1. Choose the ZIP for your Mac under Apple menu > About This Mac.

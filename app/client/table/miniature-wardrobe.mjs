@@ -81,10 +81,10 @@ function sleeve(group,frame,m,style){
     }
   }
 }
-export function makeClothes(style,frame,needsSleeves,m){
+export function makeClothes(style,frame,needsSleeves,m,underHarness=false){
   const group=new THREE.Group();
   if(needsSleeves)sleeve(group,frame,m,style);
-  collar(group,m,style);
+  if(!underHarness)collar(group,m,style);
   const front=.096;
   const tailored=["Flight suit","Field uniform","Expedition suit","Leather coat"].includes(style);
   if(style==="Cloak"){
@@ -103,6 +103,7 @@ export function makeClothes(style,frame,needsSleeves,m){
       style==="Formal tunic"?m.hardware:m.binding);
     if(style==="Formal tunic")for(let i=0;i<6;i++)button(group,0,1.164+i*.038,.103,.005,m.hardware);
   }
+  if(underHarness)return group;
   if(tailored){
     seam(group,[[0,.955,.093],[0,1.15,.097],[0,1.27,.114],[0,1.48,.082]],.006,m.binding);
     button(group,.005,1.428,.088,.008,m.hardware);

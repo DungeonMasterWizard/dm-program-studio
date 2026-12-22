@@ -18,6 +18,7 @@ export const builds=["Slender","Average","Athletic","Broad","Stocky"];
 export const sexes=["Female","Male","Nonbinary","Unspecified"];
 export const clothingPresets=["Travel clothes","Cloak","Robes","Leather coat","Flight suit","Field uniform","Expedition suit","Formal tunic"];
 export const armorPresets={
+  "Dawnwatch plate":{ac:18,dex:0},"Sentinel powered armor":{ac:18,dex:0},
   None:{ac:10,dex:10}, Leather:{ac:11,dex:10},"Studded leather":{ac:12,dex:10},Hide:{ac:12,dex:2},
   "Chain shirt":{ac:13,dex:2},Scale:{ac:14,dex:2},"Half plate":{ac:15,dex:2},"Chain mail":{ac:16,dex:0},
   Plate:{ac:18,dex:0},"Light tactical vest":{ac:13,dex:2},"Combat plating":{ac:16,dex:1},"Powered armor":{ac:18,dex:0},

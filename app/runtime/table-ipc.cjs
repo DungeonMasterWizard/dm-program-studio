@@ -14,6 +14,7 @@ function registerTableIPC(getWindow,home) {
     if(!contents||event.sender!==contents||event.senderFrame!==contents.mainFrame||event.senderFrame?.url!==home)
       throw new Error('DM console required.');
   }
+  require('./character-render.cjs').registerCharacterRender(ipcMain,fromDM,getWindow);
   ipcMain.handle('dm-table:copy',(event,value)=>{
     fromDM(event);
     if(typeof value!=='string'||value.length>80_000_000)throw new Error('Clipboard item too large.');

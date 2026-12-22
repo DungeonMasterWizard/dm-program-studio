@@ -7,6 +7,7 @@ export function addSpaceArmor(group,frame,m,style){
   // Closed undersuit and individual curved chest shells sit above the fabric surface.
   ovalShell(group,[[1.035,.204,.158,-.043],[1.16,.199,.170,-.045],[1.34,.224,.177,-.06],[1.435,.202,.155,-.065],[1.49,.096,.100,-.06]],m.under);
   ovalShell(group,[[1.463,.090,.094,-.059],[1.526,.084,.088,-.059]],m.under);
+  const breastStart=group.children.length;
   for(const side of [-1,1]){
     const outline=[[.012,1.39],[.079,1.445],[.156,1.425],[.185,1.365],[.161,1.284],[.098,1.251],[.025,1.284]].map(([x,y])=>[x*side,y]);
     armorPanel(group,outline,m.edge,.034,[0,0,.203],.055);
@@ -19,13 +20,15 @@ export function addSpaceArmor(group,frame,m,style){
     armorPanel(group,[[-w,y+.025],[w,y+.025],[w*.89,y-.024],[0,y-.034],[-w*.89,y-.024]],m.armor,.031,[0,0,.187-i*.004],.034);
     seam(group,[[-w*.75,y+.023,.183],[0,y+.023,.214],[w*.75,y+.023,.183]],.003,m.edge,22);
   }
+  // Bring the breast shell back onto the undersuit, leaving a small reveal.
+  for(const part of group.children.slice(breastStart))part.position.z-=.067;
   const back=armorPanel(group,[[-.165,1.425],[.165,1.425],[.186,1.355],[.14,1.175],[-.14,1.175],[-.186,1.355]],m.armor,.038,[0,0,-.24],-.025);
   // Independent machined inserts, fasteners, soft joints and raised panel borders.
   for(const s of [-1,1]){
     for(let i=0;i<3;i++){
       const x=s*(.07+i*.022),y=1.395-i*.009;
-      plate(group,[[-.008,.024],[.008,.020],[.006,-.020],[-.007,-.025]],m.under,[x,y,.249]);
-      bolt(group,[x,y+.025,.258],m.hardware);
+      plate(group,[[-.008,.024],[.008,.020],[.006,-.020],[-.007,-.025]],m.under,[x,y,.182]);
+      bolt(group,[x,y+.025,.191],m.hardware);
     }
     plate(group,[[-.030,.042],[.026,.042],[.032,.021],[.025,-.039],[-.026,-.042],[-.034,-.021]],m.edge,[s*.126,1.253,.142],.020);
     plate(group,[[-.022,.028],[.020,.028],[.018,-.028],[-.020,-.028]],m.under,[s*.126,1.253,.155]);

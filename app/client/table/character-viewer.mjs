@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import {worldFor} from './character-worlds.mjs';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 import {appearanceKey,buildCharacterMiniature,disposeCharacter} from './character-assembly.mjs';
 import {makeBase} from './miniature-base.mjs';
@@ -18,6 +19,40 @@ export function createCharacterViewer(canvas,{onReady=()=>{},onError=()=>{}}={})
   const edge=new THREE.DirectionalLight('#a6d9fa',2);edge.position.set(2,3,-3);scene.add(edge);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(12,96),new THREE.MeshStandardMaterial({color:'#242e32',roughness:.94}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-.07;floor.receiveShadow=true;scene.add(floor);
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(14,96,48),new THREE.MeshBasicMaterial({side:THREE.BackSide,depthWrite:false,toneMapped:false}));
+  sky.visible=false;
+  scene.add(sky);
+  let worldId='',worldReady=Promise.resolve(),worldRequest=0;
+  async function changeWorld(id){
+    const world=worldFor(id);
+    if(worldId===world.id)return worldReady;
+    worldId=world.id;
+    const ticket=++worldRequest;
+    sky.visible=false;
+    floor.visible=true;
+    sky.material.map?.dispose();
+    sky.material.map=null;
+    key.color.fromArray(world.key);
+    edge.color.fromArray(world.rim);
+    schedule();
+    if(worldId==='studio'){worldReady=Promise.resolve();return;}
+    const url=new URL('./art/worlds/'+worldId+'.jpg',import.meta.url);
+    worldReady=new THREE.TextureLoader().loadAsync(url.href).then(map=>{
+      if(disposed||ticket!==worldRequest){map.dispose();return;}
+      map.colorSpace=THREE.SRGBColorSpace;
+      map.wrapS=THREE.RepeatWrapping;
+      map.repeat.x=-1;
+      map.offset.x=.25-world.rotation/(2*Math.PI);
+      sky.material.map=map;
+      sky.material.needsUpdate=true;
+      sky.visible=true;
+      floor.visible=false;
+      schedule();
+    }).catch(()=>{
+      if(ticket===worldRequest&&!disposed){worldId='';schedule();}
+    });
+    return worldReady;
+  }
   let avatar,base,baseMaterials=[],person,request=0,frame=0,disposed=false,lastKey='',pending;
   let yaw=.28,pitch=.14,distance=3.9,targetHeight=.9,drag;
   const abort=new AbortController(),listen=(name,fn,options={})=>canvas.addEventListener(name,fn,{...options,signal:abort.signal});
@@ -42,7 +77,7 @@ export function createCharacterViewer(canvas,{onReady=()=>{},onError=()=>{}}={})
   });
   listen('webglcontextlost',event=>{event.preventDefault();onError(new Error('3D rendering is unavailable.'));});
   async function set(next){
-    person=next;const currentKey=appearanceKey(next);
+    person=next;void changeWorld(next.world);const currentKey=appearanceKey(next);
     if(currentKey===lastKey){schedule();return pending;}
     lastKey=currentKey;const tag=++request;
     pending=(async()=>{
@@ -59,15 +94,32 @@ export function createCharacterViewer(canvas,{onReady=()=>{},onError=()=>{}}={})
   function capture({view='portrait',background:color='#192126',zoom=1,angle=.15,framing='bust'}={}){
     if(!avatar)throw new Error('Wait for the 3D character to finish loading.');
     const output=new THREE.WebGLRenderTarget(768,768),previous=renderer.getRenderTarget(),previousBg=scene.background;
-    const priorBase=base?.visible,priorFloor=floor.visible;if(base)base.visible=view==='top';floor.visible=false;
+    output.texture.colorSpace=THREE.SRGBColorSpace;
+    const priorBase=base?.visible,priorFloor=floor.visible,priorSky=sky.visible;
+    if(view==='top'||color==='transparent')sky.visible=false;
+    if(base)base.visible=view==='top';floor.visible=false;
     scene.background=color==='transparent'?null:new THREE.Color(color);
     let shot;
     if(view==='top'){
       shot=new THREE.OrthographicCamera(-.85,.85,.85,-.85,.01,20);shot.position.set(0,6,.001);shot.up.set(0,0,-1);shot.lookAt(0,0,0);
     }else{
       shot=new THREE.PerspectiveCamera(33,1,.02,20);const h=avatar.userData.height??1.76;
-      const target=framing==='face'?h*.91:framing==='full'?h*.48:h*.77;
-      const d=(framing==='face'?.85:framing==='full'?3.9:1.65)/zoom;shot.position.set(Math.sin(angle)*d,target+.04,Math.cos(angle)*d);shot.lookAt(0,target,0);
+      let target=framing==='face'?h*.912:h*.777;
+      let distance=h*(framing==='face'?.48:.94);
+      if(framing==='full'){
+        const bounds=new THREE.Box3(),part=new THREE.Box3();
+        avatar.updateMatrixWorld(true);
+        avatar.traverseVisible(o=>{
+          if(!o.isMesh)return;
+          if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();
+          part.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+          bounds.union(part);
+        });
+        target=(bounds.min.y+bounds.max.y)/2;
+        const width=Math.max(Math.abs(bounds.min.x),Math.abs(bounds.max.x))*2;
+        distance=Math.max(width,bounds.max.y-bounds.min.y)*1.13/(2*Math.tan(Math.PI*33/360))+Math.max(bounds.max.z,-bounds.min.z);
+      }
+      const d=distance/zoom;shot.position.set(Math.sin(angle)*d,target+.04,Math.cos(angle)*d);shot.lookAt(0,target,0);
     }
     try{
       renderer.setRenderTarget(output);renderer.setClearColor(scene.background??'#000000',scene.background?1:0);renderer.clear();renderer.render(scene,shot);
@@ -76,9 +128,20 @@ export function createCharacterViewer(canvas,{onReady=()=>{},onError=()=>{}}={})
       for(let y=0;y<768;y++)data.data.set(pixels.subarray((767-y)*768*4,(768-y)*768*4),y*768*4);ctx.putImageData(data,0,0);
       return image.toDataURL('image/png');
     }finally{
-      renderer.setRenderTarget(previous);output.dispose();scene.background=previousBg;if(base)base.visible=priorBase;floor.visible=priorFloor;schedule();
+      renderer.setRenderTarget(previous);output.dispose();scene.background=previousBg;if(base)base.visible=priorBase;floor.visible=priorFloor;sky.visible=priorSky;schedule();
     }
   }
-  return {set,reset,capture,ready:()=>pending,setCamera(value){if(value.yaw!==undefined)yaw=value.yaw;if(value.pitch!==undefined)pitch=value.pitch;if(value.distance!==undefined)distance=value.distance;if(value.targetHeight!==undefined)targetHeight=value.targetHeight;schedule();},
-    dispose(){disposed=true;request++;abort.abort();resize.disconnect();cancelAnimationFrame(frame);disposeCharacter(avatar);if(base)disposeGeometry(base);for(const m of baseMaterials)m.dispose();floor.geometry.dispose();floor.material.dispose();env.dispose();renderer.dispose();}};
+  return {set,reset,capture,ready:()=>Promise.all([pending,worldReady]),
+    async model(){
+      const ticket=request;
+      await pending;
+      if(disposed||ticket!==request||!avatar||!lastKey)throw new Error('Wait for the selected character to finish loading.');
+      const {characterGLB}=await import('./character-export.mjs');
+      const selected=avatar;
+      const model=await characterGLB(selected);
+      if(disposed||ticket!==request)throw new Error('The character changed. Render the new selection again.');
+      return {model,height:selected.userData.height};
+    },
+    setCamera(value){if(value.yaw!==undefined)yaw=value.yaw;if(value.pitch!==undefined)pitch=value.pitch;if(value.distance!==undefined)distance=value.distance;if(value.targetHeight!==undefined)targetHeight=value.targetHeight;schedule();},
+    dispose(){disposed=true;request++;abort.abort();resize.disconnect();cancelAnimationFrame(frame);disposeCharacter(avatar);if(base)disposeGeometry(base);for(const m of baseMaterials)m.dispose();sky.geometry.dispose();sky.material.map?.dispose();sky.material.dispose();floor.geometry.dispose();floor.material.dispose();env.dispose();renderer.dispose();}};
 }

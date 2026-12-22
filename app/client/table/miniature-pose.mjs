@@ -34,7 +34,7 @@ export function makeArmPose(frame,side,grip,hand){
     const along=THREE.MathUtils.clamp(nearest.copy(point).sub(start).dot(axis),0,length);
     return nearest.copy(start).addScaledVector(axis,along).distanceTo(point);
   }
-  return {target,handRotation:palm, transform(point){
+  return {shoulder,bend,target,handRotation:palm, transform(point){
     input.copy(point);
     const lateral=input.x*side, shoulderEdge=Math.abs(shoulder.x);
     if(lateral<shoulderEdge-.027||input.y>shoulder.y+.045||input.y<.78)return point;
@@ -72,7 +72,7 @@ function handGrip(side,at,direction,normal,radius,curl=true){
   const turned=new THREE.Matrix4().makeBasis(direction,normal,direction.clone().cross(normal)).multiply(original);
   const rotation=new THREE.Quaternion().setFromRotationMatrix(turned);
   const wrist=at.clone().addScaledVector(direction,-.067).addScaledVector(normal,-.017);
-  return {rotation,wrist,originalAxis,originalNormal,radius,curl};
+  return {at,rotation,wrist,originalAxis,originalNormal,radius,curl};
 }
 
 const settings={
@@ -98,17 +98,37 @@ export function equipPose(kind,frame,stance="ready",motion){
   if(stance==="guard"){item.y+=.12;rotation.z+=ranged?.10:-.60;}
   if(stance==="attack"){item.y+=ranged?.03:.27;item.z+=.13;rotation.z+=ranged?0:-.9;rotation.y-=.36;}
   if(stance==="victory"){item.y+=.47;rotation.z+=ranged?.72:-.15;}
+  const drawingBow=kind.hold==="bow" && ["aiming","attack"].includes(stance);
+  if(drawingBow){
+    item.set(-.315,1.505,.184);
+    rotation.set(0,.18,-.035);
+  }
+  // Seat the rear of a long gun at the near shoulder and raise its muzzle as
+  // one rigid body. Its support grip slides along the handguard within reach.
+  if(kind.stock && stance==="aiming" && !motion){
+    rotation.set(0,-1.04,0);
+    item.set(-frame[0][0]+.034,frame[0][1]-.024,frame[0][2]+.106);
+    item.sub(v(...kind.stock).applyEuler(rotation));
+  }
   if(motion){
     item.add(v(...motion.position));
     rotation.x+=motion.rotation[0];rotation.y+=motion.rotation[1];rotation.z+=motion.rotation[2];
   }
   const q=new THREE.Quaternion().setFromEuler(rotation),at=coords=>v(...coords).applyQuaternion(q).add(item);
   const [main,ordinarySupport]=kind.grips;
-  const other=kind.hold==="bow"&&motion?[.013+(motion.draw??0),0,0]:ordinarySupport;
+  const draw=motion?.draw??(drawingBow?.30:0);
+  let other=kind.hold==="bow"&&(motion||drawingBow)?[.013+draw,0,0]:ordinarySupport;
+  if(kind.stock && stance==="aiming" && !motion){
+    // Keep the forward wrist inside the arm span even on compact bullpups.
+    const foregrip=kind.stock[0]<-.31?.059:.117;
+    other=[Math.min(other[0],foregrip),other[1],0];
+  }
   let right,support;
   function grips(){
-    right=handGrip(-1,at(main),(ranged?v(.78,-.32,.47):v(.97,.02,.18)).applyQuaternion(q),v(.04,.04,-1),ranged?.034:.027);
-    support=other?handGrip(1,at(other),v(-.88,.07,.38).applyQuaternion(q),kind.hold==="shoulder"?v(0,-.2,-1):v(0,.30,-1),.033):null;
+    right=handGrip(-1,at(main),(ranged?v(.78,-.32,.47):v(.97,.02,.18)).applyQuaternion(q),v(.04,.04,-1).applyQuaternion(q),ranged?.034:.027);
+    const supportAxis=ranged?v(.91,.27,-.10):v(-.88,.07,.38);
+    const supportNormal=ranged?v(0,1,0):v(0,.30,-1);
+    support=other?handGrip(1,at(other),supportAxis.applyQuaternion(q),supportNormal.applyQuaternion(q),.033):null;
   }
   // Move the prop and both grips together until each wrist is reachable.
   for(let n=0;n<24;n++){
@@ -122,7 +142,8 @@ export function equipPose(kind,frame,stance="ready",motion){
     if(!moved)break;
   }
   grips();
-  return {item,rotation,grips:[right,support],draw:motion?.draw??0,arms:[makeArmPose(frame,-1,right.wrist,right),support?makeArmPose(frame,1,support.wrist,support):makeArmPose(frame,1,v(.253,1.023,.06))]};
+  const look=drawingBow?-.78:stance==="aiming"&&ranged?.36:0;
+  return {item,rotation,look,grips:[right,support],draw,arms:[makeArmPose(frame,-1,right.wrist,right),support?makeArmPose(frame,1,support.wrist,support):makeArmPose(frame,1,v(.253,1.023,.06))]};
 }
 export const poseEmpty=(frame,stance="ready")=>{
   if(stance==="victory")return [makeArmPose(frame,-1,v(-.25,1.82,.10)),makeArmPose(frame,1,v(.25,1.82,.10))];

@@ -5,7 +5,9 @@ import {equipmentAppearance,equippedId} from './miniature-loadout.mjs';
 import {bodyFrame,equipPose} from './miniature-pose.mjs';
 import {makeArmor,makeClothes,wardrobeMaterials} from './miniature-wardrobe.mjs';
 import {makeWeapon,weaponMaterials} from './miniature-weapons.mjs';
-import {stanceTransform} from './miniature-stance.mjs';
+import {attachGloves,trimGrippedHands} from './grip-gloves.mjs';
+import {fitArmor,fittedSets} from './fitted-armor.mjs';
+import {stanceTransform,stanceYaw} from './miniature-stance.mjs';
 import {fitImported,loadImported} from './model-import.mjs';
 import {itemEnchantments} from './characters.mjs';
 import {motionPoses,motionWeights} from './attack-motion.mjs';
@@ -34,13 +36,19 @@ function fresh(scene){
   group.traverse(o=>{if(o.isMesh){o.geometry=o.geometry.clone();o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();o.castShadow=true;o.receiveShadow=true;}});
   return group;
 }
-function deform(mesh,frame,arms,stance,species='',body=false){
+function deform(mesh,frame,arms,stance,species='',body=false,look=0){
   const g=mesh.geometry,p=g.attributes.position,v=new THREE.Vector3();
   for(let i=0;i<p.count;i++){
     v.fromBufferAttribute(p,i).multiplyScalar(frame.scale);
     if(body&&['Elf','Orc','Tiefling','Reptilian','Dragonborn'].includes(species)){
       const top=1.76-.092,x=Math.abs(v.x),mask=smooth(x,.066,.091)*(1-smooth(v.z,-.042,.019))*smooth(v.y,top-.102,top-.046)*(1-smooth(v.y,top+.021,top+.061));
       const peak=Math.exp(-(((v.y-top)/.026)**2));v.x+=Math.sign(v.x)*.045*mask*(.38+.62*peak);v.y+=.038*mask*peak;
+    }
+    if(body&&look&&v.y>1.45&&Math.abs(v.x)<.15){
+      const angle=look*smooth(v.y,1.45,1.55);
+      const x=v.x,z=v.z+.07;
+      v.x=x*Math.cos(angle)+z*Math.sin(angle);
+      v.z=z*Math.cos(angle)-x*Math.sin(angle)-.07;
     }
     arms?.[v.x<0?0:1]?.transform(v);
     stanceTransform(v,stance);v.multiplyScalar(1/frame.scale);p.setXYZ(i,v.x,v.y,v.z);
@@ -57,12 +65,12 @@ function flattenStatic(root){
 function poseSurface(mesh,frame,pose,stance,species,body,motions){
   const geometry=mesh.geometry;
   const original=motions.length?geometry.clone():null;
-  deform(mesh,frame,pose.arms,stance,species,body);
+  deform(mesh,frame,pose.arms,stance,species,body,pose.look);
   if(!original)return;
   const g=geometry.attributes,positions=[],normals=[];
   for(const motion of motions){
     const copy=original.clone();
-    deform({geometry:copy},frame,motion.arms,stance,species,body);
+    deform({geometry:copy},frame,motion.arms,stance,species,body,pose.look);
     for(const [key,list] of [['position',positions],['normal',normals]]){
       const d=copy.attributes[key].array.slice(),base=g[key].array;
       for(let i=0;i<d.length;i++)d[i]-=base[i];
@@ -114,13 +122,26 @@ export async function buildCharacterMiniature(p,{map=false}={}){
     const loaded=await loadImported(customWeapon),length=['long','shoulder'].includes(customWeapon.hold)?.76:customWeapon.hold==='sidearm'?.25:.85;
     held={group:fitImported(loaded.scene,customWeapon,length,false),kind:{hold:customWeapon.hold,grips:[[0,0,0],...(['long','two','shoulder'].includes(customWeapon.hold)?[[.18,.02,0]]:[])]}};
   }
+  held.group.name=customWeapon?.name||weaponId||"Equipment";
   const pose=equipPose(held.kind,frame.frame,p.stance);
+  const gloves=!imported&&held.kind&&!customWeapon;
+  if(gloves)attachGloves(held,pose,clothing,/plate|powered|battle|composite/i.test(p.armor));
+  const turn=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),imported?0:stanceYaw(p.stance));
+  function bowDraw(draw){
+    const {bowString,arrow}=held.group.userData;
+    if(!bowString)return;
+    bowString.morphTargetInfluences[0]=draw/.20;
+    arrow.visible=draw>.005;
+    arrow.position.x=.013+draw;
+    if(held.group.userData.stringGlove)held.group.userData.stringGlove.position.x=arrow.position.x;
+  }
+  bowDraw(pose.draw??0);
   const motions=map?motionPoses(held.kind?.hold).map(value=>equipPose(held.kind,frame.frame,p.stance,value)):[];
   function placeHeld(current,scale=1){
     if(!held.kind)return;
     held.group.position.copy(current.item);
     if(!imported)stanceTransform(held.group.position,p.stance);
-    held.group.position.multiplyScalar(scale);held.group.rotation.copy(current.rotation);held.group.scale.setScalar(scale);
+    held.group.position.multiplyScalar(scale);held.group.rotation.copy(current.rotation);held.group.quaternion.premultiply(turn);held.group.scale.setScalar(scale);
   }
   if(imported){
     let skeleton=false;avatar.traverse(o=>{if(o.isSkinnedMesh)skeleton=true;});
@@ -144,6 +165,7 @@ export async function buildCharacterMiniature(p,{map=false}={}){
     }
     if(!rig&&skeleton&&map)animatedRoot=avatar;
   }else{
+    const fitted=p.models?.armor?null:fittedSets.get(p.armor);
     const formal=p.clothing==='Formal tunic'||modelId==='feminine'&&p.clothing!=='Robes';
     for(const o of [...avatar.children]){
       if(/^(Armor|EarTips|Gear)/.test(o.name)){disposeCharacter(o);continue;}
@@ -152,8 +174,10 @@ export async function buildCharacterMiniature(p,{map=false}={}){
       if(o.name.startsWith('Cloak'))o.visible=p.clothing==='Cloak';
       if(o.name.startsWith('Horns'))o.visible=['Tiefling','Horned humanoid','Dragonborn'].includes(p.species);
       if(o.name.startsWith('Visor'))o.visible=['Droid','Android','Cyborg'].includes(p.species);
+      if(fitted==='sentinel'&&/Hair|Brows|Eyes|Visor|Horns/.test(o.name))o.visible=false;
       const m=o.material,kind=m.name?.split('.')[0];
       if(kind==='Skin'){
+        if(gloves)trimGrippedHands(o.geometry,frame,pose.grips);
         const baseline=new THREE.Color('#e7b693'),c=new THREE.Color(p.skin);
         m.color.setRGB(Math.min(1.35,c.r/baseline.r),Math.min(1.35,c.g/baseline.g),Math.min(1.35,c.b/baseline.b));m.roughness=.55;
         m.normalMap=skinNormal;m.normalScale.set(.32,.32);
@@ -161,10 +185,26 @@ export async function buildCharacterMiniature(p,{map=false}={}){
       else if(kind==='Fabric'){m.color.set(p.clothingColor);m.map=weave;m.bumpMap=weave;m.bumpScale=.003;m.side=THREE.DoubleSide;}
       else if(kind==='Boots'){m.map=leather;m.bumpMap=leather;m.bumpScale=.007;}
       if(!/Hair|Brows|Eye|Horn|Visor/.test(o.name))poseSurface(o,frame,pose,p.stance,p.species,o.name==='Body',o.visible?motions:[]);
-      else if(['crouch','kneel'].includes(p.stance))o.position.y-=(p.stance==='kneel'?.40:.29)/frame.scale;
+      else {
+        // Head accessories may carry a local transform. Move their parent frame
+        // with the head so eye, brow and hair meshes stay seated when turning.
+        if(pose.look){
+          const neck=new THREE.Vector3(0,0,-.07/frame.scale);
+          const aim=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),pose.look);
+          o.position.sub(neck).applyQuaternion(aim).add(neck);
+          o.quaternion.premultiply(aim);
+        }
+        const pivot=new THREE.Vector3(0,1.64,0);
+        const offset=stanceTransform(pivot.clone(),p.stance).sub(pivot).divideScalar(frame.scale);
+        o.position.applyQuaternion(turn).add(offset);
+        o.quaternion.premultiply(turn);
+      }
     }
-    addDressed(avatar,makeClothes(p.clothing,frame.frame,modelId==='feminine'&&!formal,clothing),frame,pose,p.stance,motions);
-    if(!p.models?.armor)addDressed(avatar,makeArmor(p.armor,frame.frame,clothing,p.clothing),frame,pose,p.stance,motions);
+    addDressed(avatar,makeClothes(p.clothing,frame.frame,modelId==='feminine'&&!formal,clothing,!!fitted),frame,pose,p.stance,motions);
+    if(fitted){
+      const parts=await baseModel(fitted,false);
+      avatar.add(fitArmor(parts,frame,pose,motions,p.stance,clothing.armor));
+    }else if(!p.models?.armor)addDressed(avatar,makeArmor(p.armor,frame.frame,clothing,p.clothing),frame,pose,p.stance,motions);
     if(held.kind){placeHeld(pose,1/frame.scale);avatar.add(held.group);}
   }
   if(p.models?.armor){
@@ -180,7 +220,7 @@ export async function buildCharacterMiniature(p,{map=false}={}){
   if(map&&(!imported||rig)){
     const surfaces=[];
     avatar.traverse(mesh=>{if(mesh.morphTargetInfluences?.length===3)surfaces.push(mesh);});
-    const str=held.group.userData.bowString,position=new THREE.Vector3(),rotation=new THREE.Quaternion(),delta=new THREE.Quaternion();
+    const position=new THREE.Vector3(),rotation=new THREE.Quaternion(),delta=new THREE.Quaternion();
     const heldPoints=motions.map(sample=>({point:sample.item,rotation:sample.rotation&&new THREE.Quaternion().setFromEuler(sample.rotation)}));
     const rest=pose.rotation?new THREE.Quaternion().setFromEuler(pose.rotation):null;
     const wrists=pose.arms.map(arm=>arm.target.clone());
@@ -195,8 +235,8 @@ export async function buildCharacterMiniature(p,{map=false}={}){
           delta.copy(heldPoints[i].rotation);rotation.slerp(delta,amount);
         });
         if(!imported)stanceTransform(position,p.stance);
-        held.group.position.copy(position).multiplyScalar(imported?1:1/frame.scale);held.group.quaternion.copy(rotation);
-        if(str)str.morphTargetInfluences[0]=motions.reduce((n,m,i)=>n+(m.draw??0)*weights[i],0)/.2;
+        held.group.position.copy(position).multiplyScalar(imported?1:1/frame.scale);held.group.quaternion.copy(rotation).premultiply(turn);
+        bowDraw(motions.reduce((n,m,i)=>n+((m.draw??0)-(pose.draw??0))*weights[i],pose.draw??0));
       }
       if(rig){
         wrists.forEach((w,i)=>{
@@ -208,7 +248,8 @@ export async function buildCharacterMiniature(p,{map=false}={}){
     };
   }
   group.userData.clips=clips.map(c=>c.name);group.userData.hands=[];avatar.traverse(o=>{if(o.isBone)group.userData.hands.push(o.name);});
-  group.userData.height=1.76*height*y;group.userData.imported=imported;
+  group.userData.height=(imported?1.76:frame.height)*height*y;
+  if(!imported&&['kneel','crouch'].includes(p.stance))group.userData.height-=(p.stance==='kneel'?.40:.29)*height*y/frame.scale;group.userData.imported=imported;
   return group;
 }
 const smooth=THREE.MathUtils.smoothstep;

@@ -49,7 +49,7 @@ export async function loadImported(descriptor){
   return {...original,scene};
 }
 export async function importModel(file){
-  if(!file||file.size>modelLimit)throw new Error('Choose a 3D model smaller than 24 MB.');
+  if(!file||file.size>modelLimit)throw new Error('Choose a 3D model smaller than 48 MB.');
   const format=file.name.split('.').pop().toLowerCase();
   if(!['glb','gltf','obj','stl'].includes(format))throw new Error('Choose GLB, embedded glTF, OBJ, or STL.');
   const raw=new Uint8Array(await file.arrayBuffer());let str='';
