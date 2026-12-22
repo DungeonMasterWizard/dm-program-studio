@@ -130,7 +130,7 @@ export function openPortraitStudio({person,viewer,onSave,full=false}){
       onSave(canvas.toDataURL('image/png'),world);
       opened.close();
     },{className:'dm-primary',disabled:true});
-    form.replaceChildren(element('h3',{},person.name),
+    form.replaceChildren(...[element('h3',{},person.name),
       !uploaded?field('Framing',options([['face','Face'],['bust','Head and shoulders'],['full','Full character']],framing,value=>{framing=value;refresh();})):null,
       !uploaded?field('Environment',options(worldOptions,world,value=>{
         world=value;
@@ -148,7 +148,7 @@ export function openPortraitStudio({person,viewer,onSave,full=false}){
         button('Render and save files',runCycles,{className:'dm-primary'}),
         element('small',{className:'dm-muted'},'Requires local Blender 4.3+. Saves a .blend scene, posed GLB and PNG.')):null,
       field('Upload your own portrait',upload),
-      row(uploaded?button('Use 3D character',()=>{uploaded.close();uploaded=null;zoom=1;controls();refresh();}):null,saveButton));
+      row(uploaded?button('Use 3D character',()=>{uploaded.close();uploaded=null;zoom=1;controls();refresh();}):null,saveButton)].filter(Boolean));
   }
   controls();
   void render();
